@@ -1,0 +1,335 @@
+# Technical Requirement ID Registry
+#
+# PURPOSE: Persistent, stable IDs for every GDD technical requirement.
+# Prevents TR-ID renumbering across /architecture-review runs, which would
+# break story references.
+#
+# RULES:
+#   - IDs are PERMANENT. Never renumber, never delete (use status: deprecated).
+#   - Add new entries only at the END of each system's list.
+#   - When a GDD requirement is reworded (same intent): update `requirement`
+#     text and add a `revised` date. The ID stays the same.
+#   - When a requirement is removed from the GDD: set status: deprecated.
+#   - When a requirement is split or replaced: set status: superseded-by with
+#     the new TR-ID(s).
+#
+# WRITTEN BY: /architecture-review (appends new entries, never overwrites)
+# READ BY:    /create-stories (embed IDs in stories)
+#             /story-done (look up current requirement text at review time)
+#             /story-readiness (validate TR-ID exists and is active)
+#
+# ID FORMAT: TR-[system-slug]-[NNN]
+#   system-slug = short slug matching the GDD system name
+#   NNN = three-digit zero-padded sequence per system, starting at 001
+#
+# STATUS VALUES: active | deprecated | superseded-by: TR-[system]-NNN
+
+version: 1
+last_updated: "2026-05-25"
+
+requirements:
+  - id: TR-FND-001
+    system: foundation
+    gdd: design/gdd/00-foundation.md
+    requirement: "로비에서 20명 매칭 후 InGame 상태로 전환된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-FND-002
+    system: foundation
+    gdd: design/gdd/00-foundation.md
+    requirement: "서버 기준 낮 3분/밤 1분 사이클이 정확히 동작한다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-FND-003
+    system: foundation
+    gdd: design/gdd/00-foundation.md
+    requirement: "3일차 낮 시작 시 CoronationTrigger 이벤트가 발행된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-FND-004
+    system: foundation
+    gdd: design/gdd/00-foundation.md
+    requirement: "Host 이탈 시 60초 이내에 Host Migration이 완료된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-FND-005
+    system: foundation
+    gdd: design/gdd/00-foundation.md
+    requirement: "클라이언트 시간이 서버 시간과 ±0.5초 이내로 동기화된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-FND-006
+    system: foundation
+    gdd: design/gdd/00-foundation.md
+    requirement: "플레이어 정체 데이터가 다른 클라이언트에 전송되지 않는다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-CORE-001
+    system: core-services
+    gdd: design/gdd/01-core-services.md
+    requirement: "게임 시작 시 플레이어 20명이 맵 내 분산 스폰된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-CORE-002
+    system: core-services
+    gdd: design/gdd/01-core-services.md
+    requirement: "각 플레이어에게 직업과 기본 복장이 배정된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-CORE-003
+    system: core-services
+    gdd: design/gdd/01-core-services.md
+    requirement: "일반 NPC 약 70명이 구역별로 분산 배치된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-CORE-004
+    system: core-services
+    gdd: design/gdd/01-core-services.md
+    requirement: "자객 NPC 8~10마리가 구역별로 분산 배치된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-CORE-005
+    system: core-services
+    gdd: design/gdd/01-core-services.md
+    requirement: "3일차 낮 시작 시 성문이 열린다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-CORE-006
+    system: core-services
+    gdd: design/gdd/01-core-services.md
+    requirement: "플레이어 사망 시 장비가 해당 위치에 드롭된다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-CORE-007
+    system: core-services
+    gdd: design/gdd/01-core-services.md
+    requirement: "플레이어 정체 정보가 다른 클라이언트에 노출되지 않는다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-CORE-008
+    system: core-services
+    gdd: design/gdd/01-core-services.md
+    requirement: "일반 NPC 일부(3~4명)가 플레이어와 동일한 직업 ID를 배정받아 복장 카피의 데이터 기반을 제공한다"
+    created: 2026-05-24
+    revised: ""
+    status: active
+
+  - id: TR-GAME-001
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "스태미나 소모 행동을 5초간 하지 않으면 자동 회복이 시작된다"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-002
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "스태미나 0 상태에서 달리기/공격 입력이 무시된다"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-PROG-001
+    system: progression-economy
+    gdd: design/gdd/03-progression-economy.md
+    requirement: "금화 획득·소비가 서버 권위로 처리된다"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-PROG-002
+    system: progression-economy
+    gdd: design/gdd/03-progression-economy.md
+    requirement: "레벨업 NPC에서 비용 지불 시 HP·공격력·스태미나 상한이 즉시 상승한다. 1일 1회 제한이며 소급 불가. 최대 3회 레벨업(3일 게임 기준)."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-PROG-003
+    system: progression-economy
+    gdd: design/gdd/03-progression-economy.md
+    requirement: "레벨업 결과(스탯 증분)가 해당 클라이언트에게 즉시 동기화된다. 타 클라이언트에는 노출되지 않는다."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-PROG-007
+    system: progression-economy
+    gdd: design/gdd/03-progression-economy.md
+    requirement: "무기 등급 3단계(일반/희귀/영웅), 종류 4가지(단검/검/메이스/창)가 정의되며 동일 등급 내 DPS는 균형을 이룬다"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-PROG-008
+    system: progression-economy
+    gdd: design/gdd/03-progression-economy.md
+    requirement: "클라이언트가 직접 금화량을 변경할 수 없다 (서버 권위 전용)"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-007
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "달리기 중 0.5초 간격으로 발자국 NetworkObject가 스폰되고 30초 후 자동 소멸된다"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-008
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "공격형 특성 미보유 플레이어에게는 발자국이 보이지 않는다 (클라이언트 Renderer.enabled 게이팅)"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-005
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "수상행동 탐지 이벤트는 발생 위치 반경 R 이내의 플레이어와 자객 NPC에게만 전달된다"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-006
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "직업 전용 상호작용 성공 시 수상행동 탐지 이벤트가 발행되지 않는다"
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-013
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "일반 오브젝트 상호작용은 holdDuration초 홀드 입력 완료 시 서버에서 SuspicionSystem.Report()를 호출하여 수상행동 이벤트를 발행한다. 홀드 중 이동·전투 입력 감지 시 홀드가 취소된다."
+    created: 2026-05-25
+    revised: "2026-05-25"
+    status: active
+
+  - id: TR-GAME-014
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "스태미나 0 도달 시 Collapsed 상태에 진입한다. Collapsed 중 이동·공격·상호작용 불가. 일정 시간 자력 회복 또는 타인의 돕기 상호작용으로 빠른 회복이 가능하다."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-015
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "Collapsed 상태의 NPC 근처 접근 시 돕기 버튼이 표시된다. 돕기 완료 시 FameSystem.GainFame()이 호출된다. Collapsed 상태의 플레이어 근처에서는 공격 버튼이 표시된다."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-016
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "TheftSystem: NPC/오브젝트 대상 도둑질 상호작용. 성공 시 패널티 없음. 발각/실패 시 훔치기 실패 + 피해 + FameSystem.LoseFame() 호출."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-PROG-004
+    system: progression-economy
+    gdd: design/gdd/03-progression-economy.md
+    requirement: "FameSystem: 소비되지 않는 축적형 시민 평판 수치. Collapsed NPC 돕기 시 증가, 도둑질 발각/Collapsed NPC 무시 시 감소. NPC 접근 조건 체크 시 소비 없이 임계값 비교만 수행."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-PROG-005
+    system: progression-economy
+    gdd: design/gdd/03-progression-economy.md
+    requirement: "경쟁 이벤트: 특정 시간대/랜덤 등장하는 경쟁 NPC/오브젝트. 골드 또는 명성 진입 조건. 미니게임 100% 완료 시 대량 XP + 스킬북 지급. 상호작용 중 스태미나 자연회복 차단 + 초당 X 소모."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-PROG-006
+    system: progression-economy
+    gdd: design/gdd/03-progression-economy.md
+    requirement: "TraitTreeSystem: 스킬북 1개 획득 시 특성 포인트 +1. 포인트를 공격/생존/암살 방향에 자유 투자. 공격형 투자 시 발자국 가시화 즉시 활성화."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-003
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "낮에는 전체 맵 가시화. 밤에는 캐릭터 주변 반경 내만 가시화 (FOW). 낮/밤 전환 시 즉시 전환."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-004
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "등불 ON 시 밤 시야 반경 확장. 등불 ON 상태일 때 주변 플레이어에게 등불 범위가 가시화된다."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+  - id: TR-GAME-012
+    system: gameplay-systems
+    gdd: design/gdd/02-gameplay-systems.md
+    requirement: "직업 일치 오브젝트 상호작용 시 스킬체크 미니게임(회전 게이지+타이밍 입력) 활성화. 성공 시 골드 획득 + 의심 이벤트 없음. 실패 시 골드 미획득 + SuspicionSystem.Report() 호출."
+    created: 2026-05-25
+    revised: ""
+    status: active
+
+# --- EXAMPLE ENTRIES (remove when first real entries are added) ---
+#
+# - id: TR-combat-001
+#   system: combat
+#   gdd: design/gdd/combat-system.md
+#   requirement: "Player takes damage from enemies based on attack power minus defence"
+#   created: 2026-03-10
+#   revised: ""
+#   status: active
+#
+# - id: TR-combat-002
+#   system: combat
+#   gdd: design/gdd/combat-system.md
+#   requirement: "Combo window timing is 0.4 seconds between hits"
+#   created: 2026-03-10
+#   revised: "2026-04-01"
+#   status: active
+#
+# - id: TR-combat-003
+#   system: combat
+#   gdd: design/gdd/combat-system.md
+#   requirement: "Old damage formula using raw stats"
+#   created: 2026-03-10
+#   revised: ""
+#   status: superseded-by: TR-combat-001

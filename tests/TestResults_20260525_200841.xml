@@ -1,0 +1,1381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="165" result="Failed(Child)" total="165" passed="164" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.3022526">
+  <test-suite type="TestSuite" id="1254" name="BeTheKing" fullname="BeTheKing" runstate="Runnable" testcasecount="165" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.302253" total="165" passed="164" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1118" name="BeTheKing.Tests.Integration.dll" fullname="D:/AI/Claude/Game/BeTheKing/Library/ScriptAssemblies/BeTheKing.Tests.Integration.dll" runstate="Runnable" testcasecount="87" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.198888" total="87" passed="87" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="43968" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1119" name="BeTheKing" fullname="BeTheKing" runstate="Runnable" testcasecount="87" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.196623" total="87" passed="87" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1120" name="Tests" fullname="BeTheKing.Tests" runstate="Runnable" testcasecount="87" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.195003" total="87" passed="87" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1121" name="Integration" fullname="BeTheKing.Tests.Integration" runstate="Runnable" testcasecount="87" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.194077" total="87" passed="87" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1125" name="Core" fullname="BeTheKing.Tests.Integration.Core" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.119505" total="36" passed="36" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1111" name="IdentityHashKeyTests" fullname="BeTheKing.Tests.Integration.Core.IdentityHashKeyTests" classname="BeTheKing.Tests.Integration.Core.IdentityHashKeyTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.019531" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="PlayerSpawnIdentity" />
+                </properties>
+                <test-case id="1112" name="test_hashKey_normalRange_allUnique" fullname="BeTheKing.Tests.Integration.Core.IdentityHashKeyTests.test_hashKey_normalRange_allUnique" methodname="test_hashKey_normalRange_allUnique" classname="BeTheKing.Tests.Integration.Core.IdentityHashKeyTests" runstate="Runnable" seed="1629783603" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.008151" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1113" name="test_hashKey_sameClientId_deterministicResult" fullname="BeTheKing.Tests.Integration.Core.IdentityHashKeyTests.test_hashKey_sameClientId_deterministicResult" methodname="test_hashKey_sameClientId_deterministicResult" classname="BeTheKing.Tests.Integration.Core.IdentityHashKeyTests" runstate="Runnable" seed="1358107088" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000160" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1114" name="IdentityIsolationTests" fullname="BeTheKing.Tests.Integration.Core.IdentityIsolationTests" classname="BeTheKing.Tests.Integration.Core.IdentityIsolationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.006624" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="PlayerSpawnIdentity" />
+                </properties>
+                <test-case id="1115" name="test_identity_firstRegistered_isOnlyTarget" fullname="BeTheKing.Tests.Integration.Core.IdentityIsolationTests.test_identity_firstRegistered_isOnlyTarget" methodname="test_identity_firstRegistered_isOnlyTarget" classname="BeTheKing.Tests.Integration.Core.IdentityIsolationTests" runstate="Runnable" seed="19507051" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001499" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1116" name="test_identity_mvp_allJobIdZero" fullname="BeTheKing.Tests.Integration.Core.IdentityIsolationTests.test_identity_mvp_allJobIdZero" methodname="test_identity_mvp_allJobIdZero" classname="BeTheKing.Tests.Integration.Core.IdentityIsolationTests" runstate="Runnable" seed="656150577" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000269" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1117" name="test_playerIdentity_isValueType" fullname="BeTheKing.Tests.Integration.Core.IdentityIsolationTests.test_playerIdentity_isValueType" methodname="test_playerIdentity_isValueType" classname="BeTheKing.Tests.Integration.Core.IdentityIsolationTests" runstate="Runnable" seed="634422565" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000297" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1073" name="ItemDataValidationTests" fullname="BeTheKing.Tests.Integration.Core.ItemDataValidationTests" classname="BeTheKing.Tests.Integration.Core.ItemDataValidationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002886" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="LootDrop" />
+                </properties>
+                <test-case id="1076" name="test_itemData_emptyPrefabKey_isValidFalse" fullname="BeTheKing.Tests.Integration.Core.ItemDataValidationTests.test_itemData_emptyPrefabKey_isValidFalse" methodname="test_itemData_emptyPrefabKey_isValidFalse" classname="BeTheKing.Tests.Integration.Core.ItemDataValidationTests" runstate="Runnable" seed="363962687" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000592" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1074" name="test_itemData_validItem_isValidTrue" fullname="BeTheKing.Tests.Integration.Core.ItemDataValidationTests.test_itemData_validItem_isValidTrue" methodname="test_itemData_validItem_isValidTrue" classname="BeTheKing.Tests.Integration.Core.ItemDataValidationTests" runstate="Runnable" seed="696845833" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000133" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1075" name="test_itemData_zeroItemId_isValidFalse" fullname="BeTheKing.Tests.Integration.Core.ItemDataValidationTests.test_itemData_zeroItemId_isValidFalse" methodname="test_itemData_zeroItemId_isValidFalse" classname="BeTheKing.Tests.Integration.Core.ItemDataValidationTests" runstate="Runnable" seed="1928689867" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000094" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1085" name="MapZoneGateTest" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.055087" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1093" name="GateColliders_OnStart_AreEnabled" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GateColliders_OnStart_AreEnabled" methodname="GateColliders_OnStart_AreEnabled" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="1014789415" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.004370" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1095" name="GetZone_NorthBoundary_ReturnsNorthNotCentral" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GetZone_NorthBoundary_ReturnsNorthNotCentral" methodname="GetZone_NorthBoundary_ReturnsNorthNotCentral" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="652648787" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001277" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1092" name="GetZone_OutsideAllZones_ReturnsNone" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GetZone_OutsideAllZones_ReturnsNone" methodname="GetZone_OutsideAllZones_ReturnsNone" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="245881759" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000332" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1091" name="GetZone_ZoneCenter_ReturnsExpectedZoneId" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GetZone_ZoneCenter_ReturnsExpectedZoneId" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.023002" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1086" name="GetZone_ZoneCenter_ReturnsExpectedZoneId((Central, (0.00, 0.00, 0.00)))" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GetZone_ZoneCenter_ReturnsExpectedZoneId((Central, (0.00, 0.00, 0.00)))" methodname="GetZone_ZoneCenter_ReturnsExpectedZoneId" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="905440192" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001221" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1087" name="GetZone_ZoneCenter_ReturnsExpectedZoneId((North, (0.00, 0.00, 100.00)))" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GetZone_ZoneCenter_ReturnsExpectedZoneId((North, (0.00, 0.00, 100.00)))" methodname="GetZone_ZoneCenter_ReturnsExpectedZoneId" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="349582274" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000359" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1088" name="GetZone_ZoneCenter_ReturnsExpectedZoneId((East, (100.00, 0.00, 0.00)))" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GetZone_ZoneCenter_ReturnsExpectedZoneId((East, (100.00, 0.00, 0.00)))" methodname="GetZone_ZoneCenter_ReturnsExpectedZoneId" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="853613720" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000257" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1089" name="GetZone_ZoneCenter_ReturnsExpectedZoneId((South, (0.00, 0.00, -100.00)))" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GetZone_ZoneCenter_ReturnsExpectedZoneId((South, (0.00, 0.00, -100.00)))" methodname="GetZone_ZoneCenter_ReturnsExpectedZoneId" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="273757896" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000233" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1090" name="GetZone_ZoneCenter_ReturnsExpectedZoneId((West, (-100.00, 0.00, 0.00)))" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.GetZone_ZoneCenter_ReturnsExpectedZoneId((West, (-100.00, 0.00, 0.00)))" methodname="GetZone_ZoneCenter_ReturnsExpectedZoneId" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="9535821" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000248" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1094" name="OpenGates_DisablesAllGateColliders" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.OpenGates_DisablesAllGateColliders" methodname="OpenGates_DisablesAllGateColliders" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="2055078150" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001748" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1096" name="OpenGates_PlayerAtGate_CanPassThrough" fullname="BeTheKing.Tests.Integration.Core.MapZoneGateTest.OpenGates_PlayerAtGate_CanPassThrough" methodname="OpenGates_PlayerAtGate_CanPassThrough" classname="BeTheKing.Tests.Integration.Core.MapZoneGateTest" runstate="Runnable" seed="1100346082" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.021281" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1097" name="NpcPoolPlacementTest" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.013365" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1100" name="test_npc_assassin_count_per_zone_is_within_range" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_npc_assassin_count_per_zone_is_within_range" methodname="test_npc_assassin_count_per_zone_is_within_range" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="1044296486" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000656" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="test_npc_assassin_total_count_is_eight_to_ten" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_npc_assassin_total_count_is_eight_to_ten" methodname="test_npc_assassin_total_count_is_eight_to_ten" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="1117122697" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000251" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1098" name="test_npc_civilian_count_per_zone_is_within_range" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_npc_civilian_count_per_zone_is_within_range" methodname="test_npc_civilian_count_per_zone_is_within_range" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="1564897249" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000167" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="test_npc_civilian_jobid_assigned_from_player_job_pool" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_npc_civilian_jobid_assigned_from_player_job_pool" methodname="test_npc_civilian_jobid_assigned_from_player_job_pool" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="712090254" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001445" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1099" name="test_npc_civilian_total_count_is_approximately_seventy" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_npc_civilian_total_count_is_approximately_seventy" methodname="test_npc_civilian_total_count_is_approximately_seventy" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="1929890679" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000294" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="test_npc_prince_position_is_within_central_zone" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_npc_prince_position_is_within_central_zone" methodname="test_npc_prince_position_is_within_central_zone" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="218650110" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000436" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1102" name="test_npc_prince_starts_inactive" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_npc_prince_starts_inactive" methodname="test_npc_prince_starts_inactive" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="300517773" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000355" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1106" name="test_placement_config_defaults_within_gdd_spec" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_placement_config_defaults_within_gdd_spec" methodname="test_placement_config_defaults_within_gdd_spec" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="1836773491" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000423" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1105" name="test_zone_bounds_random_points_stay_within_bounds" fullname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest.test_zone_bounds_random_points_stay_within_bounds" methodname="test_zone_bounds_random_points_stay_within_bounds" classname="BeTheKing.Tests.Integration.Core.NpcPoolPlacementTest" runstate="Runnable" seed="2007826791" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002027" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1077" name="ScatterOffsetTests" fullname="BeTheKing.Tests.Integration.Core.ScatterOffsetTests" classname="BeTheKing.Tests.Integration.Core.ScatterOffsetTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.009119" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="LootDrop" />
+                </properties>
+                <test-case id="1080" name="test_scatter_3consecutiveDrops_noOverlap" fullname="BeTheKing.Tests.Integration.Core.ScatterOffsetTests.test_scatter_3consecutiveDrops_noOverlap" methodname="test_scatter_3consecutiveDrops_noOverlap" classname="BeTheKing.Tests.Integration.Core.ScatterOffsetTests" runstate="Runnable" seed="1241651964" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001863" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1078" name="test_scatter_noExistingDrops_returnsOrigin" fullname="BeTheKing.Tests.Integration.Core.ScatterOffsetTests.test_scatter_noExistingDrops_returnsOrigin" methodname="test_scatter_noExistingDrops_returnsOrigin" classname="BeTheKing.Tests.Integration.Core.ScatterOffsetTests" runstate="Runnable" seed="468877613" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000798" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1079" name="test_scatter_overlappingDrop_returnsOffsetPosition" fullname="BeTheKing.Tests.Integration.Core.ScatterOffsetTests.test_scatter_overlappingDrop_returnsOffsetPosition" methodname="test_scatter_overlappingDrop_returnsOffsetPosition" classname="BeTheKing.Tests.Integration.Core.ScatterOffsetTests" runstate="Runnable" seed="493757222" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000421" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1107" name="SpawnZoneTests" fullname="BeTheKing.Tests.Integration.Core.SpawnZoneTests" classname="BeTheKing.Tests.Integration.Core.SpawnZoneTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.007080" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="PlayerSpawnIdentity" />
+                </properties>
+                <test-case id="1108" name="test_zoneAssignment_20players_spreadEvenly" fullname="BeTheKing.Tests.Integration.Core.SpawnZoneTests.test_zoneAssignment_20players_spreadEvenly" methodname="test_zoneAssignment_20players_spreadEvenly" classname="BeTheKing.Tests.Integration.Core.SpawnZoneTests" runstate="Runnable" seed="717303357" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000391" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1109" name="test_zoneAssignment_index4_wrapsToZone0" fullname="BeTheKing.Tests.Integration.Core.SpawnZoneTests.test_zoneAssignment_index4_wrapsToZone0" methodname="test_zoneAssignment_index4_wrapsToZone0" classname="BeTheKing.Tests.Integration.Core.SpawnZoneTests" runstate="Runnable" seed="899432786" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000118" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1110" name="test_zoneCenters_allWithinMapBounds" fullname="BeTheKing.Tests.Integration.Core.SpawnZoneTests.test_zoneCenters_allWithinMapBounds" methodname="test_zoneCenters_allWithinMapBounds" classname="BeTheKing.Tests.Integration.Core.SpawnZoneTests" runstate="Runnable" seed="769237689" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000898" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1081" name="ZoneBoundaryClampTests" fullname="BeTheKing.Tests.Integration.Core.ZoneBoundaryClampTests" classname="BeTheKing.Tests.Integration.Core.ZoneBoundaryClampTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.004061" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="LootDrop" />
+                </properties>
+                <test-case id="1083" name="test_clampToZone_negativePosition_clampedToInset" fullname="BeTheKing.Tests.Integration.Core.ZoneBoundaryClampTests.test_clampToZone_negativePosition_clampedToInset" methodname="test_clampToZone_negativePosition_clampedToInset" classname="BeTheKing.Tests.Integration.Core.ZoneBoundaryClampTests" runstate="Runnable" seed="353958048" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000806" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1082" name="test_clampToZone_positionAtBoundary_clampedInside" fullname="BeTheKing.Tests.Integration.Core.ZoneBoundaryClampTests.test_clampToZone_positionAtBoundary_clampedInside" methodname="test_clampToZone_positionAtBoundary_clampedInside" classname="BeTheKing.Tests.Integration.Core.ZoneBoundaryClampTests" runstate="Runnable" seed="1601954110" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000307" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1084" name="test_clampToZone_positionInsideMap_unchanged" fullname="BeTheKing.Tests.Integration.Core.ZoneBoundaryClampTests.test_clampToZone_positionInsideMap_unchanged" methodname="test_clampToZone_positionInsideMap_unchanged" classname="BeTheKing.Tests.Integration.Core.ZoneBoundaryClampTests" runstate="Runnable" seed="928127077" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000321" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1124" name="Foundation" fullname="BeTheKing.Tests.Integration.Foundation" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.014115" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1063" name="HostElectionTests" fullname="BeTheKing.Tests.Integration.Foundation.HostElectionTests" classname="BeTheKing.Tests.Integration.Foundation.HostElectionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.004648" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="HostMigration" />
+                </properties>
+                <test-case id="1065" name="Elect_MultipleCandidates_ReturnsLowestClientId" fullname="BeTheKing.Tests.Integration.Foundation.HostElectionTests.Elect_MultipleCandidates_ReturnsLowestClientId" methodname="Elect_MultipleCandidates_ReturnsLowestClientId" classname="BeTheKing.Tests.Integration.Foundation.HostElectionTests" runstate="Runnable" seed="973551312" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001031" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1066" name="Elect_NoCandidates_ReturnsMaxValue" fullname="BeTheKing.Tests.Integration.Foundation.HostElectionTests.Elect_NoCandidates_ReturnsMaxValue" methodname="Elect_NoCandidates_ReturnsMaxValue" classname="BeTheKing.Tests.Integration.Foundation.HostElectionTests" runstate="Runnable" seed="1781304517" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000157" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1067" name="Elect_ServerIdExcludedFromCandidates" fullname="BeTheKing.Tests.Integration.Foundation.HostElectionTests.Elect_ServerIdExcludedFromCandidates" methodname="Elect_ServerIdExcludedFromCandidates" classname="BeTheKing.Tests.Integration.Foundation.HostElectionTests" runstate="Runnable" seed="510700972" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000105" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1064" name="Elect_SingleCandidate_ReturnsThatCandidate" fullname="BeTheKing.Tests.Integration.Foundation.HostElectionTests.Elect_SingleCandidate_ReturnsThatCandidate" methodname="Elect_SingleCandidate_ReturnsThatCandidate" classname="BeTheKing.Tests.Integration.Foundation.HostElectionTests" runstate="Runnable" seed="1991126329" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000086" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1068" name="MigrationSnapshotTests" fullname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests" classname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.005610" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="HostMigration" />
+                </properties>
+                <test-case id="1072" name="Snapshot_CoronationState_IsPreserved" fullname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests.Snapshot_CoronationState_IsPreserved" methodname="Snapshot_CoronationState_IsPreserved" classname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests" runstate="Runnable" seed="2069990617" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000253" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1069" name="Snapshot_DefaultValues_AreValid" fullname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests.Snapshot_DefaultValues_AreValid" methodname="Snapshot_DefaultValues_AreValid" classname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests" runstate="Runnable" seed="2117850459" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000625" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1071" name="Snapshot_ElapsedExceedingTotal_IsStoredAsIs" fullname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests.Snapshot_ElapsedExceedingTotal_IsStoredAsIs" methodname="Snapshot_ElapsedExceedingTotal_IsStoredAsIs" classname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests" runstate="Runnable" seed="1099939595" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000102" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1070" name="Snapshot_NegativeElapsed_IsClampedToZero" fullname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests.Snapshot_NegativeElapsed_IsClampedToZero" methodname="Snapshot_NegativeElapsed_IsClampedToZero" classname="BeTheKing.Tests.Integration.Foundation.MigrationSnapshotTests" runstate="Runnable" seed="161586264" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000088" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1123" name="Gameplay" fullname="BeTheKing.Tests.Integration.Gameplay" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.046732" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1038" name="FootprintSystemAttackTraitGatingTests" fullname="BeTheKing.Tests.Integration.Gameplay.FootprintSystemAttackTraitGatingTests" classname="BeTheKing.Tests.Integration.Gameplay.FootprintSystemAttackTraitGatingTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002525" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="FootprintSystem" />
+                </properties>
+                <test-case id="1039" name="test_footprintSystem_setAttackTraitOwner_false_disablesAllRenderers" fullname="BeTheKing.Tests.Integration.Gameplay.FootprintSystemAttackTraitGatingTests.test_footprintSystem_setAttackTraitOwner_false_disablesAllRenderers" methodname="test_footprintSystem_setAttackTraitOwner_false_disablesAllRenderers" classname="BeTheKing.Tests.Integration.Gameplay.FootprintSystemAttackTraitGatingTests" runstate="Runnable" seed="1335457876" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000926" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1041" name="test_footprintSystem_setAttackTraitOwner_noFootprints_noException" fullname="BeTheKing.Tests.Integration.Gameplay.FootprintSystemAttackTraitGatingTests.test_footprintSystem_setAttackTraitOwner_noFootprints_noException" methodname="test_footprintSystem_setAttackTraitOwner_noFootprints_noException" classname="BeTheKing.Tests.Integration.Gameplay.FootprintSystemAttackTraitGatingTests" runstate="Runnable" seed="1468633347" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000652" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1040" name="test_footprintSystem_setAttackTraitOwner_true_enablesAllRenderers" fullname="BeTheKing.Tests.Integration.Gameplay.FootprintSystemAttackTraitGatingTests.test_footprintSystem_setAttackTraitOwner_true_enablesAllRenderers" methodname="test_footprintSystem_setAttackTraitOwner_true_enablesAllRenderers" classname="BeTheKing.Tests.Integration.Gameplay.FootprintSystemAttackTraitGatingTests" runstate="Runnable" seed="1199811856" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000288" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1018" name="GeneralInteractionCancelTests" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionCancelTests" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionCancelTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003454" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1019" name="test_generalInteraction_cancelHold_progressResets" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionCancelTests.test_generalInteraction_cancelHold_progressResets" methodname="test_generalInteraction_cancelHold_progressResets" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionCancelTests" runstate="Runnable" seed="1350946499" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000712" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="test_generalInteraction_cancelHold_serverRpcNotFired" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionCancelTests.test_generalInteraction_cancelHold_serverRpcNotFired" methodname="test_generalInteraction_cancelHold_serverRpcNotFired" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionCancelTests" runstate="Runnable" seed="2126848271" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000297" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1021" name="test_generalInteraction_immediateCancel_noCompletion" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionCancelTests.test_generalInteraction_immediateCancel_noCompletion" methodname="test_generalInteraction_immediateCancel_noCompletion" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionCancelTests" runstate="Runnable" seed="1327301743" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1030" name="GeneralInteractionDoubleFiringTests" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionDoubleFiringTests" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionDoubleFiringTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002669" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1031" name="test_generalInteraction_doubleFirPrevention_isHoldingFalseBeforeRpc" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionDoubleFiringTests.test_generalInteraction_doubleFirPrevention_isHoldingFalseBeforeRpc" methodname="test_generalInteraction_doubleFirPrevention_isHoldingFalseBeforeRpc" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionDoubleFiringTests" runstate="Runnable" seed="1634423303" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000494" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1013" name="GeneralInteractionHoldCompleteTests" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003897" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1014" name="test_generalInteraction_holdComplete_interactableReceivesCallback" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests.test_generalInteraction_holdComplete_interactableReceivesCallback" methodname="test_generalInteraction_holdComplete_interactableReceivesCallback" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests" runstate="Runnable" seed="2096201069" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000764" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1016" name="test_generalInteraction_holdComplete_reportPassesCorrectArguments" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests.test_generalInteraction_holdComplete_reportPassesCorrectArguments" methodname="test_generalInteraction_holdComplete_reportPassesCorrectArguments" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests" runstate="Runnable" seed="536325001" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000398" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1015" name="test_generalInteraction_holdComplete_suspicionReportCalled" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests.test_generalInteraction_holdComplete_suspicionReportCalled" methodname="test_generalInteraction_holdComplete_suspicionReportCalled" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests" runstate="Runnable" seed="1565980023" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000149" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="test_generalInteraction_holdExactDuration_completesOnBoundary" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests.test_generalInteraction_holdExactDuration_completesOnBoundary" methodname="test_generalInteraction_holdExactDuration_completesOnBoundary" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionHoldCompleteTests" runstate="Runnable" seed="1209045818" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000162" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1022" name="GeneralInteractionMovementCancelsHoldTests" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003564" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1026" name="test_generalInteraction_cancelHold_monitoringStopEventFired" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests.test_generalInteraction_cancelHold_monitoringStopEventFired" methodname="test_generalInteraction_cancelHold_monitoringStopEventFired" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests" runstate="Runnable" seed="807429762" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000307" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1025" name="test_generalInteraction_holdStarted_monitoringEventFired" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests.test_generalInteraction_holdStarted_monitoringEventFired" methodname="test_generalInteraction_holdStarted_monitoringEventFired" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests" runstate="Runnable" seed="559837160" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000139" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1024" name="test_generalInteraction_movementCancelsHold_noSuspicionReport" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests.test_generalInteraction_movementCancelsHold_noSuspicionReport" methodname="test_generalInteraction_movementCancelsHold_noSuspicionReport" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests" runstate="Runnable" seed="1221541185" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000164" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1023" name="test_generalInteraction_movementInputDuringHold_cancelsHold" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests.test_generalInteraction_movementInputDuringHold_cancelsHold" methodname="test_generalInteraction_movementInputDuringHold_cancelsHold" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionMovementCancelsHoldTests" runstate="Runnable" seed="1560622252" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000141" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1027" name="GeneralInteractionOwnerGuardTests" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionOwnerGuardTests" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionOwnerGuardTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002964" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1029" name="test_generalInteraction_notOwner_serverRpcNotFired" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionOwnerGuardTests.test_generalInteraction_notOwner_serverRpcNotFired" methodname="test_generalInteraction_notOwner_serverRpcNotFired" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionOwnerGuardTests" runstate="Runnable" seed="1928376563" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000316" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1028" name="test_generalInteraction_notOwner_timerDoesNotAccumulate" fullname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionOwnerGuardTests.test_generalInteraction_notOwner_timerDoesNotAccumulate" methodname="test_generalInteraction_notOwner_timerDoesNotAccumulate" classname="BeTheKing.Tests.Integration.Gameplay.GeneralInteractionOwnerGuardTests" runstate="Runnable" seed="960956324" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000144" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1035" name="MovementSystemFootprintSpawnTests" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemFootprintSpawnTests" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemFootprintSpawnTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002684" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="MovementSystem" />
+                </properties>
+                <test-case id="1037" name="test_movementSystem_sprint_oneSecondElapsed_callsSpawnTwice" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemFootprintSpawnTests.test_movementSystem_sprint_oneSecondElapsed_callsSpawnTwice" methodname="test_movementSystem_sprint_oneSecondElapsed_callsSpawnTwice" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemFootprintSpawnTests" runstate="Runnable" seed="842144723" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000412" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1036" name="test_movementSystem_sprint_spawnIntervalElapsed_callsSpawnFootprint" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemFootprintSpawnTests.test_movementSystem_sprint_spawnIntervalElapsed_callsSpawnFootprint" methodname="test_movementSystem_sprint_spawnIntervalElapsed_callsSpawnFootprint" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemFootprintSpawnTests" runstate="Runnable" seed="844059973" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000228" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1032" name="MovementSystemStaminaExhaustionTests" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemStaminaExhaustionTests" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemStaminaExhaustionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002257" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="MovementSystem" />
+                </properties>
+                <test-case id="1034" name="test_movementSystem_sprint_afterExhaustion_remainsNotSprinting" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemStaminaExhaustionTests.test_movementSystem_sprint_afterExhaustion_remainsNotSprinting" methodname="test_movementSystem_sprint_afterExhaustion_remainsNotSprinting" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemStaminaExhaustionTests" runstate="Runnable" seed="1813249484" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000243" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1033" name="test_movementSystem_sprint_staminaExhausted_stopsSprinting" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemStaminaExhaustionTests.test_movementSystem_sprint_staminaExhausted_stopsSprinting" methodname="test_movementSystem_sprint_staminaExhausted_stopsSprinting" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemStaminaExhaustionTests" runstate="Runnable" seed="1776252247" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000171" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1042" name="MovementSystemWalkingNoFootprintTests" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemWalkingNoFootprintTests" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemWalkingNoFootprintTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001886" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="MovementSystem" />
+                </properties>
+                <test-case id="1044" name="test_movementSystem_afterStopSprint_noFootprintSpawned" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemWalkingNoFootprintTests.test_movementSystem_afterStopSprint_noFootprintSpawned" methodname="test_movementSystem_afterStopSprint_noFootprintSpawned" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemWalkingNoFootprintTests" runstate="Runnable" seed="1393317135" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000209" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1043" name="test_movementSystem_walking_updateCalled_noFootprintSpawned" fullname="BeTheKing.Tests.Integration.Gameplay.MovementSystemWalkingNoFootprintTests.test_movementSystem_walking_updateCalled_noFootprintSpawned" methodname="test_movementSystem_walking_updateCalled_noFootprintSpawned" classname="BeTheKing.Tests.Integration.Gameplay.MovementSystemWalkingNoFootprintTests" runstate="Runnable" seed="1344189613" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000170" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1051" name="SuspicionSystemEmptyObserversTests" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemEmptyObserversTests" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemEmptyObserversTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002180" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="SuspicionSystem" />
+                </properties>
+                <test-case id="1052" name="test_suspicionSystem_report_noObservers_completesWithoutException" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemEmptyObserversTests.test_suspicionSystem_report_noObservers_completesWithoutException" methodname="test_suspicionSystem_report_noObservers_completesWithoutException" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemEmptyObserversTests" runstate="Runnable" seed="1292439590" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000679" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1045" name="SuspicionSystemInRangeObserverTests" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemInRangeObserverTests" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemInRangeObserverTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002768" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="SuspicionSystem" />
+                </properties>
+                <test-case id="1046" name="test_suspicionSystem_report_inRangeObserver_callsOnSuspicionDetected" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemInRangeObserverTests.test_suspicionSystem_report_inRangeObserver_callsOnSuspicionDetected" methodname="test_suspicionSystem_report_inRangeObserver_callsOnSuspicionDetected" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemInRangeObserverTests" runstate="Runnable" seed="164569332" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000439" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1047" name="test_suspicionSystem_report_inRangeObserver_passesCorrectArguments" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemInRangeObserverTests.test_suspicionSystem_report_inRangeObserver_passesCorrectArguments" methodname="test_suspicionSystem_report_inRangeObserver_passesCorrectArguments" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemInRangeObserverTests" runstate="Runnable" seed="722216521" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000215" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1060" name="SuspicionSystemJobMatchSuccessTests" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemJobMatchSuccessTests" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemJobMatchSuccessTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003914" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="SuspicionSystem" />
+                </properties>
+                <test-case id="1061" name="test_suspicionSystem_jobMatchSuccess_reportNotCalled_observerNotNotified" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemJobMatchSuccessTests.test_suspicionSystem_jobMatchSuccess_reportNotCalled_observerNotNotified" methodname="test_suspicionSystem_jobMatchSuccess_reportNotCalled_observerNotNotified" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemJobMatchSuccessTests" runstate="Runnable" seed="314978307" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000543" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1062" name="test_suspicionSystem_jobMismatch_reportCalled_observerNotified" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemJobMatchSuccessTests.test_suspicionSystem_jobMismatch_reportCalled_observerNotified" methodname="test_suspicionSystem_jobMismatch_reportCalled_observerNotified" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemJobMatchSuccessTests" runstate="Runnable" seed="1710453193" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000209" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1053" name="SuspicionSystemMultipleObserversTests" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemMultipleObserversTests" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemMultipleObserversTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003583" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="SuspicionSystem" />
+                </properties>
+                <test-case id="1055" name="test_suspicionSystem_report_calledTwice_observersReceiveTwoEvents" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemMultipleObserversTests.test_suspicionSystem_report_calledTwice_observersReceiveTwoEvents" methodname="test_suspicionSystem_report_calledTwice_observersReceiveTwoEvents" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemMultipleObserversTests" runstate="Runnable" seed="989869298" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000579" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1054" name="test_suspicionSystem_report_multipleObservers_allReceiveEvent" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemMultipleObserversTests.test_suspicionSystem_report_multipleObservers_allReceiveEvent" methodname="test_suspicionSystem_report_multipleObservers_allReceiveEvent" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemMultipleObserversTests" runstate="Runnable" seed="298868396" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000247" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1048" name="SuspicionSystemOutOfRangeObserverTests" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemOutOfRangeObserverTests" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemOutOfRangeObserverTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002874" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="SuspicionSystem" />
+                </properties>
+                <test-case id="1050" name="test_suspicionSystem_report_mixedObservers_onlyInRangeReceivesEvent" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemOutOfRangeObserverTests.test_suspicionSystem_report_mixedObservers_onlyInRangeReceivesEvent" methodname="test_suspicionSystem_report_mixedObservers_onlyInRangeReceivesEvent" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemOutOfRangeObserverTests" runstate="Runnable" seed="435991929" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000455" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1049" name="test_suspicionSystem_report_outOfRangeObserver_neverCalled" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemOutOfRangeObserverTests.test_suspicionSystem_report_outOfRangeObserver_neverCalled" methodname="test_suspicionSystem_report_outOfRangeObserver_neverCalled" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemOutOfRangeObserverTests" runstate="Runnable" seed="209529835" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000197" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1056" name="SuspicionSystemServerGuardTests" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemServerGuardTests" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemServerGuardTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002783" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="SuspicionSystem" />
+                </properties>
+                <test-case id="1058" name="test_suspicionSystem_report_notServer_observerNotNotified" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemServerGuardTests.test_suspicionSystem_report_notServer_observerNotNotified" methodname="test_suspicionSystem_report_notServer_observerNotNotified" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemServerGuardTests" runstate="Runnable" seed="1554280732" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000351" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1057" name="test_suspicionSystem_report_notServer_overlapSphereNotExecuted" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemServerGuardTests.test_suspicionSystem_report_notServer_overlapSphereNotExecuted" methodname="test_suspicionSystem_report_notServer_overlapSphereNotExecuted" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemServerGuardTests" runstate="Runnable" seed="546877682" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000159" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1059" name="test_suspicionSystem_report_serverStateToggled_executesOverlapAfterPromotion" fullname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemServerGuardTests.test_suspicionSystem_report_serverStateToggled_executesOverlapAfterPromotion" methodname="test_suspicionSystem_report_serverStateToggled_executesOverlapAfterPromotion" classname="BeTheKing.Tests.Integration.Gameplay.SuspicionSystemServerGuardTests" runstate="Runnable" seed="1055356261" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000142" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1122" name="Progression" fullname="BeTheKing.Tests.Integration.Progression" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.012631" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1004" name="TraitTreeSystemAttackInvestTests" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemAttackInvestTests" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemAttackInvestTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002460" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="TraitTreeSystem" />
+                </properties>
+                <test-case id="1005" name="test_traitTree_investPoint_attack_callbackInvoked" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemAttackInvestTests.test_traitTree_investPoint_attack_callbackInvoked" methodname="test_traitTree_investPoint_attack_callbackInvoked" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemAttackInvestTests" runstate="Runnable" seed="1630433001" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001556" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1006" name="test_traitTree_investPoint_attack_nullCallback_noException" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemAttackInvestTests.test_traitTree_investPoint_attack_nullCallback_noException" methodname="test_traitTree_investPoint_attack_nullCallback_noException" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemAttackInvestTests" runstate="Runnable" seed="2067641063" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000373" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1010" name="TraitTreeSystemInvestRejectionTests" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemInvestRejectionTests" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemInvestRejectionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002951" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="TraitTreeSystem" />
+                </properties>
+                <test-case id="1012" name="test_traitTree_investPoint_afterExhaustion_returnsFalse" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemInvestRejectionTests.test_traitTree_investPoint_afterExhaustion_returnsFalse" methodname="test_traitTree_investPoint_afterExhaustion_returnsFalse" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemInvestRejectionTests" runstate="Runnable" seed="904201177" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000321" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="test_traitTree_investPoint_noPoints_returnsFalse" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemInvestRejectionTests.test_traitTree_investPoint_noPoints_returnsFalse" methodname="test_traitTree_investPoint_noPoints_returnsFalse" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemInvestRejectionTests" runstate="Runnable" seed="1761953765" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000242" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1007" name="TraitTreeSystemMixedBuildTests" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemMixedBuildTests" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemMixedBuildTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002580" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="TraitTreeSystem" />
+                </properties>
+                <test-case id="1008" name="test_traitTree_investPoint_mixedBuild_allDirectionsInvestedOne" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemMixedBuildTests.test_traitTree_investPoint_mixedBuild_allDirectionsInvestedOne" methodname="test_traitTree_investPoint_mixedBuild_allDirectionsInvestedOne" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemMixedBuildTests" runstate="Runnable" seed="1007539211" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000410" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="test_traitTree_investPoint_nonAttack_noCallback" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemMixedBuildTests.test_traitTree_investPoint_nonAttack_noCallback" methodname="test_traitTree_investPoint_nonAttack_noCallback" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemMixedBuildTests" runstate="Runnable" seed="138206715" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000213" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1001" name="TraitTreeSystemSkillBookAcquiredTests" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemSkillBookAcquiredTests" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemSkillBookAcquiredTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002812" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="TraitTreeSystem" />
+                </properties>
+                <test-case id="1002" name="test_traitTree_onSkillBookAcquired_firstBook_availableIsOne" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemSkillBookAcquiredTests.test_traitTree_onSkillBookAcquired_firstBook_availableIsOne" methodname="test_traitTree_onSkillBookAcquired_firstBook_availableIsOne" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemSkillBookAcquiredTests" runstate="Runnable" seed="643508544" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000353" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1003" name="test_traitTree_onSkillBookAcquired_threeBooks_availableIsThree" fullname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemSkillBookAcquiredTests.test_traitTree_onSkillBookAcquired_threeBooks_availableIsThree" methodname="test_traitTree_onSkillBookAcquired_threeBooks_availableIsThree" classname="BeTheKing.Tests.Integration.Progression.TraitTreeSystemSkillBookAcquiredTests" runstate="Runnable" seed="216112202" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000199" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1239" name="BeTheKing.Tests.Unit.dll" fullname="D:/AI/Claude/Game/BeTheKing/Library/ScriptAssemblies/BeTheKing.Tests.Unit.dll" runstate="Runnable" testcasecount="78" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.094465" total="78" passed="77" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="43968" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1240" name="BeTheKing" fullname="BeTheKing" runstate="Runnable" testcasecount="78" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.091467" total="78" passed="77" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1241" name="Tests" fullname="BeTheKing.Tests" runstate="Runnable" testcasecount="78" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.087880" total="78" passed="77" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1242" name="Unit" fullname="BeTheKing.Tests.Unit" runstate="Runnable" testcasecount="78" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.087011" total="78" passed="77" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1126" name="CurrencySystemAwardTests" fullname="BeTheKing.Tests.Unit.CurrencySystemAwardTests" classname="BeTheKing.Tests.Unit.CurrencySystemAwardTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002817" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="CurrencySystem" />
+              </properties>
+              <test-case id="1127" name="test_award_increases_balance_correctly" fullname="BeTheKing.Tests.Unit.CurrencySystemAwardTests.test_award_increases_balance_correctly" methodname="test_award_increases_balance_correctly" classname="BeTheKing.Tests.Unit.CurrencySystemAwardTests" runstate="Runnable" seed="2066254545" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001670" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1128" name="test_sync_called_after_award" fullname="BeTheKing.Tests.Unit.CurrencySystemAwardTests.test_sync_called_after_award" methodname="test_sync_called_after_award" classname="BeTheKing.Tests.Unit.CurrencySystemAwardTests" runstate="Runnable" seed="161693584" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000436" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1132" name="CurrencySystemEdgeCaseTests" fullname="BeTheKing.Tests.Unit.CurrencySystemEdgeCaseTests" classname="BeTheKing.Tests.Unit.CurrencySystemEdgeCaseTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003063" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="CurrencySystem" />
+              </properties>
+              <test-case id="1133" name="test_new_client_award_starts_from_zero" fullname="BeTheKing.Tests.Unit.CurrencySystemEdgeCaseTests.test_new_client_award_starts_from_zero" methodname="test_new_client_award_starts_from_zero" classname="BeTheKing.Tests.Unit.CurrencySystemEdgeCaseTests" runstate="Runnable" seed="1950494069" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000332" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1135" name="test_sequential_award_and_spend_accuracy" fullname="BeTheKing.Tests.Unit.CurrencySystemEdgeCaseTests.test_sequential_award_and_spend_accuracy" methodname="test_sequential_award_and_spend_accuracy" classname="BeTheKing.Tests.Unit.CurrencySystemEdgeCaseTests" runstate="Runnable" seed="1849085703" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000372" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="test_tryspend_succeeds_when_balance_exact" fullname="BeTheKing.Tests.Unit.CurrencySystemEdgeCaseTests.test_tryspend_succeeds_when_balance_exact" methodname="test_tryspend_succeeds_when_balance_exact" classname="BeTheKing.Tests.Unit.CurrencySystemEdgeCaseTests" runstate="Runnable" seed="1277697085" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000168" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1129" name="CurrencySystemSpendFailureTests" fullname="BeTheKing.Tests.Unit.CurrencySystemSpendFailureTests" classname="BeTheKing.Tests.Unit.CurrencySystemSpendFailureTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002153" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="CurrencySystem" />
+              </properties>
+              <test-case id="1131" name="test_tryspend_does_not_modify_on_failure" fullname="BeTheKing.Tests.Unit.CurrencySystemSpendFailureTests.test_tryspend_does_not_modify_on_failure" methodname="test_tryspend_does_not_modify_on_failure" classname="BeTheKing.Tests.Unit.CurrencySystemSpendFailureTests" runstate="Runnable" seed="1919923043" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000283" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1130" name="test_tryspend_returns_false_when_insufficient" fullname="BeTheKing.Tests.Unit.CurrencySystemSpendFailureTests.test_tryspend_returns_false_when_insufficient" methodname="test_tryspend_returns_false_when_insufficient" classname="BeTheKing.Tests.Unit.CurrencySystemSpendFailureTests" runstate="Runnable" seed="1193596509" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000113" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestSuite" id="1244" name="Gameplay" fullname="BeTheKing.Tests.Unit.Gameplay" runstate="Runnable" testcasecount="37" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.042943" total="37" passed="36" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="TestFixture" id="1197" name="CollapsedStateCanActTests" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateCanActTests" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateCanActTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000997" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="CollapsedState" />
+                </properties>
+                <test-case id="1199" name="test_collapsedState_canAct_afterExitCollapsed_returnsTrue" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateCanActTests.test_collapsedState_canAct_afterExitCollapsed_returnsTrue" methodname="test_collapsedState_canAct_afterExitCollapsed_returnsTrue" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateCanActTests" runstate="Runnable" seed="486458787" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000374" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1198" name="test_collapsedState_canAct_whileCollapsed_returnsFalse" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateCanActTests.test_collapsedState_canAct_whileCollapsed_returnsFalse" methodname="test_collapsedState_canAct_whileCollapsed_returnsFalse" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateCanActTests" runstate="Runnable" seed="697486034" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000116" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1184" name="CollapsedStateEntryTests" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateEntryTests" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateEntryTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002415" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="CollapsedState" />
+                </properties>
+                <test-case id="1185" name="test_collapsedState_consume_exactlyToZero_entersCollapsed" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateEntryTests.test_collapsedState_consume_exactlyToZero_entersCollapsed" methodname="test_collapsedState_consume_exactlyToZero_entersCollapsed" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateEntryTests" runstate="Runnable" seed="1338048897" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000282" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1187" name="test_collapsedState_consume_insufficientStamina_notCollapsed" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateEntryTests.test_collapsedState_consume_insufficientStamina_notCollapsed" methodname="test_collapsedState_consume_insufficientStamina_notCollapsed" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateEntryTests" runstate="Runnable" seed="591257700" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000147" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1186" name="test_collapsedState_consume_whileCollapsed_returnsFalse" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateEntryTests.test_collapsedState_consume_whileCollapsed_returnsFalse" methodname="test_collapsedState_consume_whileCollapsed_returnsFalse" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateEntryTests" runstate="Runnable" seed="323182816" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000107" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1192" name="CollapsedStateHelpRecoveryTests" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002762" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="CollapsedState" />
+                </properties>
+                <test-case id="1193" name="test_collapsedState_helpComplete_exitsCollapsedWithHigherRestore" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests.test_collapsedState_helpComplete_exitsCollapsedWithHigherRestore" methodname="test_collapsedState_helpComplete_exitsCollapsedWithHigherRestore" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests" runstate="Runnable" seed="768330684" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000228" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1194" name="test_collapsedState_helpComplete_invokesGainFameWithCorrectAmount" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests.test_collapsedState_helpComplete_invokesGainFameWithCorrectAmount" methodname="test_collapsedState_helpComplete_invokesGainFameWithCorrectAmount" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests" runstate="Runnable" seed="1322404796" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000195" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1196" name="test_collapsedState_helpComplete_notCollapsed_isIgnored" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests.test_collapsedState_helpComplete_notCollapsed_isIgnored" methodname="test_collapsedState_helpComplete_notCollapsed_isIgnored" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests" runstate="Runnable" seed="699590654" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000163" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1195" name="test_collapsedState_helpComplete_thenConsume_returnsTrue" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests.test_collapsedState_helpComplete_thenConsume_returnsTrue" methodname="test_collapsedState_helpComplete_thenConsume_returnsTrue" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateHelpRecoveryTests" runstate="Runnable" seed="1537207368" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000122" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1188" name="CollapsedStateSelfRecoveryTests" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.005573" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="CollapsedState" />
+                </properties>
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1191" name="test_collapsedState_naturalRecovery_whileCollapsed_isBlocked" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests.test_collapsedState_naturalRecovery_whileCollapsed_isBlocked" methodname="test_collapsedState_naturalRecovery_whileCollapsed_isBlocked" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests" runstate="Runnable" seed="1606833131" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000289" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1190" name="test_collapsedState_selfRecovery_afterTimeElapsed_exitsCollapsed" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests.test_collapsedState_selfRecovery_afterTimeElapsed_exitsCollapsed" methodname="test_collapsedState_selfRecovery_afterTimeElapsed_exitsCollapsed" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests" runstate="Runnable" seed="2039351427" result="Failed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003277" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 30.0d +/- 0.0010000000474974513d
+  But was:  31.0d
+]]></message>
+                    <stack-trace><![CDATA[at BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests.test_collapsedState_selfRecovery_afterTimeElapsed_exitsCollapsed () [0x00041] in D:\AI\Claude\Game\BeTheKing\Assets\Tests\Unit\Gameplay\collapsed_state_test.cs:212
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1189" name="test_collapsedState_selfRecovery_beforeTimeElapsed_staysCollapsed" fullname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests.test_collapsedState_selfRecovery_beforeTimeElapsed_staysCollapsed" methodname="test_collapsedState_selfRecovery_beforeTimeElapsed_staysCollapsed" classname="BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests" runstate="Runnable" seed="1691799899" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000197" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1210" name="StaminaSystemCanActTests" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemCanActTests" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemCanActTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002132" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="StaminaSystem" />
+                </properties>
+                <test-case id="1211" name="test_staminaSystem_canAct_positiveStamina_returnsTrue" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemCanActTests.test_staminaSystem_canAct_positiveStamina_returnsTrue" methodname="test_staminaSystem_canAct_positiveStamina_returnsTrue" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemCanActTests" runstate="Runnable" seed="710489657" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000217" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1212" name="test_staminaSystem_canAct_zeroStamina_returnsFalse" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemCanActTests.test_staminaSystem_canAct_zeroStamina_returnsFalse" methodname="test_staminaSystem_canAct_zeroStamina_returnsFalse" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemCanActTests" runstate="Runnable" seed="360421556" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000142" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1203" name="StaminaSystemConsumeFailureTests" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeFailureTests" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeFailureTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001998" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="StaminaSystem" />
+                </properties>
+                <test-case id="1205" name="test_staminaSystem_consume_exceedingAmount_returnsFalseAndUnchanged" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeFailureTests.test_staminaSystem_consume_exceedingAmount_returnsFalseAndUnchanged" methodname="test_staminaSystem_consume_exceedingAmount_returnsFalseAndUnchanged" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeFailureTests" runstate="Runnable" seed="82207104" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000237" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1204" name="test_staminaSystem_consume_zeroStamina_returnsFalseAndUnchanged" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeFailureTests.test_staminaSystem_consume_zeroStamina_returnsFalseAndUnchanged" methodname="test_staminaSystem_consume_zeroStamina_returnsFalseAndUnchanged" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeFailureTests" runstate="Runnable" seed="1524837459" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000123" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1200" name="StaminaSystemConsumeSuccessTests" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeSuccessTests" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeSuccessTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001878" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="StaminaSystem" />
+                </properties>
+                <test-case id="1202" name="test_staminaSystem_consume_exactAmount_returnsZeroNotNegative" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeSuccessTests.test_staminaSystem_consume_exactAmount_returnsZeroNotNegative" methodname="test_staminaSystem_consume_exactAmount_returnsZeroNotNegative" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeSuccessTests" runstate="Runnable" seed="325728412" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000193" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1201" name="test_staminaSystem_consume_sufficientAmount_returnsTrueAndReduces" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeSuccessTests.test_staminaSystem_consume_sufficientAmount_returnsTrueAndReduces" methodname="test_staminaSystem_consume_sufficientAmount_returnsTrueAndReduces" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemConsumeSuccessTests" runstate="Runnable" seed="1704362755" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000119" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1206" name="StaminaSystemRecoveryTests" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemRecoveryTests" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemRecoveryTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002713" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="StaminaSystem" />
+                </properties>
+                <test-case id="1207" name="test_staminaSystem_recovery_afterDelayElapsed_staminaIncreases" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemRecoveryTests.test_staminaSystem_recovery_afterDelayElapsed_staminaIncreases" methodname="test_staminaSystem_recovery_afterDelayElapsed_staminaIncreases" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemRecoveryTests" runstate="Runnable" seed="1778183460" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000391" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1208" name="test_staminaSystem_recovery_consumeDuringDelay_resetsTimer" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemRecoveryTests.test_staminaSystem_recovery_consumeDuringDelay_resetsTimer" methodname="test_staminaSystem_recovery_consumeDuringDelay_resetsTimer" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemRecoveryTests" runstate="Runnable" seed="1677221711" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000159" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1209" name="test_staminaSystem_recovery_neverExceedsMax" fullname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemRecoveryTests.test_staminaSystem_recovery_neverExceedsMax" methodname="test_staminaSystem_recovery_neverExceedsMax" classname="BeTheKing.Tests.Unit.Gameplay.StaminaSystemRecoveryTests" runstate="Runnable" seed="274351244" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1219" name="TheftSystemCooldownTests" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemCooldownTests" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemCooldownTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003419" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="TheftSystem" />
+                </properties>
+                <test-case id="1221" name="test_theftSystem_attemptTheft_afterCooldownExpires_allowsRetry" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemCooldownTests.test_theftSystem_attemptTheft_afterCooldownExpires_allowsRetry" methodname="test_theftSystem_attemptTheft_afterCooldownExpires_allowsRetry" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemCooldownTests" runstate="Runnable" seed="110360682" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001393" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1222" name="test_theftSystem_attemptTheft_afterCooldownExpires_returnsSuccess" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemCooldownTests.test_theftSystem_attemptTheft_afterCooldownExpires_returnsSuccess" methodname="test_theftSystem_attemptTheft_afterCooldownExpires_returnsSuccess" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemCooldownTests" runstate="Runnable" seed="629752441" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1220" name="test_theftSystem_attemptTheft_beforeCooldownExpires_returnsOnCooldown" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemCooldownTests.test_theftSystem_attemptTheft_beforeCooldownExpires_returnsOnCooldown" methodname="test_theftSystem_attemptTheft_beforeCooldownExpires_returnsOnCooldown" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemCooldownTests" runstate="Runnable" seed="815899521" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000120" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1216" name="TheftSystemDetectedTests" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemDetectedTests" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemDetectedTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002029" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="TheftSystem" />
+                </properties>
+                <test-case id="1218" name="test_theftSystem_attemptTheft_detected_callsLoseFameWithCorrectArgs" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemDetectedTests.test_theftSystem_attemptTheft_detected_callsLoseFameWithCorrectArgs" methodname="test_theftSystem_attemptTheft_detected_callsLoseFameWithCorrectArgs" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemDetectedTests" runstate="Runnable" seed="2131413106" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000319" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1217" name="test_theftSystem_attemptTheft_detectionChanceOne_returnsDetected" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemDetectedTests.test_theftSystem_attemptTheft_detectionChanceOne_returnsDetected" methodname="test_theftSystem_attemptTheft_detectionChanceOne_returnsDetected" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemDetectedTests" runstate="Runnable" seed="910210061" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000118" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1223" name="TheftSystemMultiThiefTests" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemMultiThiefTests" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemMultiThiefTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001862" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="TheftSystem" />
+                </properties>
+                <test-case id="1224" name="test_theftSystem_multipleThieves_cooldownsAreIndependent" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemMultiThiefTests.test_theftSystem_multipleThieves_cooldownsAreIndependent" methodname="test_theftSystem_multipleThieves_cooldownsAreIndependent" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemMultiThiefTests" runstate="Runnable" seed="1467792021" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000212" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1225" name="test_theftSystem_thiefA_stillOnCooldown_whileThiefBSucceeds" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemMultiThiefTests.test_theftSystem_thiefA_stillOnCooldown_whileThiefBSucceeds" methodname="test_theftSystem_thiefA_stillOnCooldown_whileThiefBSucceeds" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemMultiThiefTests" runstate="Runnable" seed="464267839" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000166" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1213" name="TheftSystemSuccessTests" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemSuccessTests" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemSuccessTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001889" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="TheftSystem" />
+                </properties>
+                <test-case id="1215" name="test_theftSystem_attemptTheft_detectionChanceZero_loseFameNotCalled" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemSuccessTests.test_theftSystem_attemptTheft_detectionChanceZero_loseFameNotCalled" methodname="test_theftSystem_attemptTheft_detectionChanceZero_loseFameNotCalled" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemSuccessTests" runstate="Runnable" seed="608642391" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000229" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1214" name="test_theftSystem_attemptTheft_detectionChanceZero_returnsSuccess" fullname="BeTheKing.Tests.Unit.Gameplay.TheftSystemSuccessTests.test_theftSystem_attemptTheft_detectionChanceZero_returnsSuccess" methodname="test_theftSystem_attemptTheft_detectionChanceZero_returnsSuccess" classname="BeTheKing.Tests.Unit.Gameplay.TheftSystemSuccessTests" runstate="Runnable" seed="489780504" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000142" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1233" name="WeaponDpsBalanceTests" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponDpsBalanceTests" classname="BeTheKing.Tests.Unit.Gameplay.WeaponDpsBalanceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001815" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="WeaponSystem" />
+                </properties>
+                <test-case id="1234" name="test_dps_within_10_percent_across_types_same_grade" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponDpsBalanceTests.test_dps_within_10_percent_across_types_same_grade" methodname="test_dps_within_10_percent_across_types_same_grade" classname="BeTheKing.Tests.Unit.Gameplay.WeaponDpsBalanceTests" runstate="Runnable" seed="1532846648" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000479" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1231" name="WeaponEquipReplaceTests" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponEquipReplaceTests" classname="BeTheKing.Tests.Unit.Gameplay.WeaponEquipReplaceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001683" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="WeaponSystem" />
+                </properties>
+                <test-case id="1232" name="test_equip_replaces_previous_weapon" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponEquipReplaceTests.test_equip_replaces_previous_weapon" methodname="test_equip_replaces_previous_weapon" classname="BeTheKing.Tests.Unit.Gameplay.WeaponEquipReplaceTests" runstate="Runnable" seed="701048501" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000373" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1226" name="WeaponGradeOrderTests" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponGradeOrderTests" classname="BeTheKing.Tests.Unit.Gameplay.WeaponGradeOrderTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001870" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="WeaponSystem" />
+                </properties>
+                <test-case id="1227" name="test_grade_order_common_less_than_rare_less_than_hero" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponGradeOrderTests.test_grade_order_common_less_than_rare_less_than_hero" methodname="test_grade_order_common_less_than_rare_less_than_hero" classname="BeTheKing.Tests.Unit.Gameplay.WeaponGradeOrderTests" runstate="Runnable" seed="981191998" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000282" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1237" name="WeaponReequipIdempotentTests" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponReequipIdempotentTests" classname="BeTheKing.Tests.Unit.Gameplay.WeaponReequipIdempotentTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001946" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="WeaponSystem" />
+                </properties>
+                <test-case id="1238" name="test_reequip_same_weapon_idempotent" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponReequipIdempotentTests.test_reequip_same_weapon_idempotent" methodname="test_reequip_same_weapon_idempotent" classname="BeTheKing.Tests.Unit.Gameplay.WeaponReequipIdempotentTests" runstate="Runnable" seed="162397505" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000245" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1228" name="WeaponTypeStatDifferenceTests" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponTypeStatDifferenceTests" classname="BeTheKing.Tests.Unit.Gameplay.WeaponTypeStatDifferenceTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001802" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="WeaponSystem" />
+                </properties>
+                <test-case id="1230" name="test_weapon_type_cooldown_differs_between_dagger_and_spear" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponTypeStatDifferenceTests.test_weapon_type_cooldown_differs_between_dagger_and_spear" methodname="test_weapon_type_cooldown_differs_between_dagger_and_spear" classname="BeTheKing.Tests.Unit.Gameplay.WeaponTypeStatDifferenceTests" runstate="Runnable" seed="1603365625" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000152" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1229" name="test_weapon_type_range_differs_between_dagger_and_spear" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponTypeStatDifferenceTests.test_weapon_type_range_differs_between_dagger_and_spear" methodname="test_weapon_type_range_differs_between_dagger_and_spear" classname="BeTheKing.Tests.Unit.Gameplay.WeaponTypeStatDifferenceTests" runstate="Runnable" seed="411418739" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000108" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1235" name="WeaponUnequippedSafetyTests" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponUnequippedSafetyTests" classname="BeTheKing.Tests.Unit.Gameplay.WeaponUnequippedSafetyTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001567" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="WeaponSystem" />
+                </properties>
+                <test-case id="1236" name="test_unequipped_returns_null" fullname="BeTheKing.Tests.Unit.Gameplay.WeaponUnequippedSafetyTests.test_unequipped_returns_null" methodname="test_unequipped_returns_null" classname="BeTheKing.Tests.Unit.Gameplay.WeaponUnequippedSafetyTests" runstate="Runnable" seed="1410846421" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000179" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1147" name="JobInteractionBoundaryTests" fullname="BeTheKing.Tests.Unit.JobInteractionBoundaryTests" classname="BeTheKing.Tests.Unit.JobInteractionBoundaryTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003570" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="JobInteractionSystem" />
+              </properties>
+              <test-case id="1149" name="test_jobInteraction_submitInput_angleExactlyAtZoneEnd_returnsSuccess" fullname="BeTheKing.Tests.Unit.JobInteractionBoundaryTests.test_jobInteraction_submitInput_angleExactlyAtZoneEnd_returnsSuccess" methodname="test_jobInteraction_submitInput_angleExactlyAtZoneEnd_returnsSuccess" classname="BeTheKing.Tests.Unit.JobInteractionBoundaryTests" runstate="Runnable" seed="2105095843" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001386" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1148" name="test_jobInteraction_submitInput_angleExactlyAtZoneStart_returnsSuccess" fullname="BeTheKing.Tests.Unit.JobInteractionBoundaryTests.test_jobInteraction_submitInput_angleExactlyAtZoneStart_returnsSuccess" methodname="test_jobInteraction_submitInput_angleExactlyAtZoneStart_returnsSuccess" classname="BeTheKing.Tests.Unit.JobInteractionBoundaryTests" runstate="Runnable" seed="502173068" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000193" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1150" name="test_jobInteraction_submitInput_angleOneAboveZoneEnd_returnsFailure" fullname="BeTheKing.Tests.Unit.JobInteractionBoundaryTests.test_jobInteraction_submitInput_angleOneAboveZoneEnd_returnsFailure" methodname="test_jobInteraction_submitInput_angleOneAboveZoneEnd_returnsFailure" classname="BeTheKing.Tests.Unit.JobInteractionBoundaryTests" runstate="Runnable" seed="1943816417" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000271" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1144" name="JobInteractionCancelTests" fullname="BeTheKing.Tests.Unit.JobInteractionCancelTests" classname="BeTheKing.Tests.Unit.JobInteractionCancelTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002096" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="JobInteractionSystem" />
+              </properties>
+              <test-case id="1146" name="test_jobInteraction_cancel_noSideEffectsOnSubmit" fullname="BeTheKing.Tests.Unit.JobInteractionCancelTests.test_jobInteraction_cancel_noSideEffectsOnSubmit" methodname="test_jobInteraction_cancel_noSideEffectsOnSubmit" classname="BeTheKing.Tests.Unit.JobInteractionCancelTests" runstate="Runnable" seed="401958984" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000250" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1145" name="test_jobInteraction_cancel_thenSubmitInput_returnsNotActive" fullname="BeTheKing.Tests.Unit.JobInteractionCancelTests.test_jobInteraction_cancel_thenSubmitInput_returnsNotActive" methodname="test_jobInteraction_cancel_thenSubmitInput_returnsNotActive" classname="BeTheKing.Tests.Unit.JobInteractionCancelTests" runstate="Runnable" seed="573595138" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000126" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1140" name="JobInteractionFailureTests" fullname="BeTheKing.Tests.Unit.JobInteractionFailureTests" classname="BeTheKing.Tests.Unit.JobInteractionFailureTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002497" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="JobInteractionSystem" />
+              </properties>
+              <test-case id="1142" name="test_jobInteraction_submitInput_angleOutsideZone_reportsSuspicion" fullname="BeTheKing.Tests.Unit.JobInteractionFailureTests.test_jobInteraction_submitInput_angleOutsideZone_reportsSuspicion" methodname="test_jobInteraction_submitInput_angleOutsideZone_reportsSuspicion" classname="BeTheKing.Tests.Unit.JobInteractionFailureTests" runstate="Runnable" seed="836424673" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000285" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1141" name="test_jobInteraction_submitInput_angleOutsideZone_returnsFailure" fullname="BeTheKing.Tests.Unit.JobInteractionFailureTests.test_jobInteraction_submitInput_angleOutsideZone_returnsFailure" methodname="test_jobInteraction_submitInput_angleOutsideZone_returnsFailure" classname="BeTheKing.Tests.Unit.JobInteractionFailureTests" runstate="Runnable" seed="923367409" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1143" name="test_jobInteraction_submitInput_failure_doesNotAwardGold" fullname="BeTheKing.Tests.Unit.JobInteractionFailureTests.test_jobInteraction_submitInput_failure_doesNotAwardGold" methodname="test_jobInteraction_submitInput_failure_doesNotAwardGold" classname="BeTheKing.Tests.Unit.JobInteractionFailureTests" runstate="Runnable" seed="1511273657" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000129" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1151" name="JobInteractionNoSessionTests" fullname="BeTheKing.Tests.Unit.JobInteractionNoSessionTests" classname="BeTheKing.Tests.Unit.JobInteractionNoSessionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002207" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="JobInteractionSystem" />
+              </properties>
+              <test-case id="1153" name="test_jobInteraction_submitInput_withoutBegin_noSideEffects" fullname="BeTheKing.Tests.Unit.JobInteractionNoSessionTests.test_jobInteraction_submitInput_withoutBegin_noSideEffects" methodname="test_jobInteraction_submitInput_withoutBegin_noSideEffects" classname="BeTheKing.Tests.Unit.JobInteractionNoSessionTests" runstate="Runnable" seed="1119879901" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000251" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1152" name="test_jobInteraction_submitInput_withoutBegin_returnsNotActive" fullname="BeTheKing.Tests.Unit.JobInteractionNoSessionTests.test_jobInteraction_submitInput_withoutBegin_returnsNotActive" methodname="test_jobInteraction_submitInput_withoutBegin_returnsNotActive" classname="BeTheKing.Tests.Unit.JobInteractionNoSessionTests" runstate="Runnable" seed="1434651615" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000128" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1136" name="JobInteractionSuccessTests" fullname="BeTheKing.Tests.Unit.JobInteractionSuccessTests" classname="BeTheKing.Tests.Unit.JobInteractionSuccessTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002471" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="JobInteractionSystem" />
+              </properties>
+              <test-case id="1138" name="test_jobInteraction_submitInput_angleInsideZone_awardsGold" fullname="BeTheKing.Tests.Unit.JobInteractionSuccessTests.test_jobInteraction_submitInput_angleInsideZone_awardsGold" methodname="test_jobInteraction_submitInput_angleInsideZone_awardsGold" classname="BeTheKing.Tests.Unit.JobInteractionSuccessTests" runstate="Runnable" seed="1275178255" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000310" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="test_jobInteraction_submitInput_angleInsideZone_returnsSuccess" fullname="BeTheKing.Tests.Unit.JobInteractionSuccessTests.test_jobInteraction_submitInput_angleInsideZone_returnsSuccess" methodname="test_jobInteraction_submitInput_angleInsideZone_returnsSuccess" classname="BeTheKing.Tests.Unit.JobInteractionSuccessTests" runstate="Runnable" seed="844431786" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1139" name="test_jobInteraction_submitInput_success_doesNotReport" fullname="BeTheKing.Tests.Unit.JobInteractionSuccessTests.test_jobInteraction_submitInput_success_doesNotReport" methodname="test_jobInteraction_submitInput_success_doesNotReport" classname="BeTheKing.Tests.Unit.JobInteractionSuccessTests" runstate="Runnable" seed="399401753" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000117" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestSuite" id="1243" name="Progression" fullname="BeTheKing.Tests.Unit.Progression" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.021623" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1161" name="FameSystemCheckTests" fullname="BeTheKing.Tests.Unit.Progression.FameSystemCheckTests" classname="BeTheKing.Tests.Unit.Progression.FameSystemCheckTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001375" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="FameSystem" />
+                </properties>
+                <test-case id="1163" name="test_fameSystem_checkFame_doesNotConsumeFame" fullname="BeTheKing.Tests.Unit.Progression.FameSystemCheckTests.test_fameSystem_checkFame_doesNotConsumeFame" methodname="test_fameSystem_checkFame_doesNotConsumeFame" classname="BeTheKing.Tests.Unit.Progression.FameSystemCheckTests" runstate="Runnable" seed="1474036350" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000524" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1164" name="test_fameSystem_checkFame_returnsFalseWhenInsufficient" fullname="BeTheKing.Tests.Unit.Progression.FameSystemCheckTests.test_fameSystem_checkFame_returnsFalseWhenInsufficient" methodname="test_fameSystem_checkFame_returnsFalseWhenInsufficient" classname="BeTheKing.Tests.Unit.Progression.FameSystemCheckTests" runstate="Runnable" seed="506932666" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000120" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1162" name="test_fameSystem_checkFame_returnsTrueWhenSufficient" fullname="BeTheKing.Tests.Unit.Progression.FameSystemCheckTests.test_fameSystem_checkFame_returnsTrueWhenSufficient" methodname="test_fameSystem_checkFame_returnsTrueWhenSufficient" classname="BeTheKing.Tests.Unit.Progression.FameSystemCheckTests" runstate="Runnable" seed="1196128537" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000120" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1165" name="FameSystemEdgeCaseTests" fullname="BeTheKing.Tests.Unit.Progression.FameSystemEdgeCaseTests" classname="BeTheKing.Tests.Unit.Progression.FameSystemEdgeCaseTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002276" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="FameSystem" />
+                </properties>
+                <test-case id="1168" name="test_fameSystem_multipleClients_independentTracking" fullname="BeTheKing.Tests.Unit.Progression.FameSystemEdgeCaseTests.test_fameSystem_multipleClients_independentTracking" methodname="test_fameSystem_multipleClients_independentTracking" classname="BeTheKing.Tests.Unit.Progression.FameSystemEdgeCaseTests" runstate="Runnable" seed="145080656" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000300" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1166" name="test_fameSystem_unregisteredClient_checkFameZeroRequired_returnsTrue" fullname="BeTheKing.Tests.Unit.Progression.FameSystemEdgeCaseTests.test_fameSystem_unregisteredClient_checkFameZeroRequired_returnsTrue" methodname="test_fameSystem_unregisteredClient_checkFameZeroRequired_returnsTrue" classname="BeTheKing.Tests.Unit.Progression.FameSystemEdgeCaseTests" runstate="Runnable" seed="1784023344" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000142" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1167" name="test_fameSystem_unregisteredClient_getFame_returnsZero" fullname="BeTheKing.Tests.Unit.Progression.FameSystemEdgeCaseTests.test_fameSystem_unregisteredClient_getFame_returnsZero" methodname="test_fameSystem_unregisteredClient_getFame_returnsZero" classname="BeTheKing.Tests.Unit.Progression.FameSystemEdgeCaseTests" runstate="Runnable" seed="2130551764" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000115" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1154" name="FameSystemGainTests" fullname="BeTheKing.Tests.Unit.Progression.FameSystemGainTests" classname="BeTheKing.Tests.Unit.Progression.FameSystemGainTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001792" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="FameSystem" />
+                </properties>
+                <test-case id="1156" name="test_fameSystem_gainFame_accumulatesOnMultipleCalls" fullname="BeTheKing.Tests.Unit.Progression.FameSystemGainTests.test_fameSystem_gainFame_accumulatesOnMultipleCalls" methodname="test_fameSystem_gainFame_accumulatesOnMultipleCalls" classname="BeTheKing.Tests.Unit.Progression.FameSystemGainTests" runstate="Runnable" seed="1187327387" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000189" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1155" name="test_fameSystem_gainFame_increasesFameCorrectly" fullname="BeTheKing.Tests.Unit.Progression.FameSystemGainTests.test_fameSystem_gainFame_increasesFameCorrectly" methodname="test_fameSystem_gainFame_increasesFameCorrectly" classname="BeTheKing.Tests.Unit.Progression.FameSystemGainTests" runstate="Runnable" seed="1532766945" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000127" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1157" name="FameSystemLoseTests" fullname="BeTheKing.Tests.Unit.Progression.FameSystemLoseTests" classname="BeTheKing.Tests.Unit.Progression.FameSystemLoseTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002124" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="Category" value="FameSystem" />
+                </properties>
+                <test-case id="1159" name="test_fameSystem_loseFame_clampedToZeroMinimum" fullname="BeTheKing.Tests.Unit.Progression.FameSystemLoseTests.test_fameSystem_loseFame_clampedToZeroMinimum" methodname="test_fameSystem_loseFame_clampedToZeroMinimum" classname="BeTheKing.Tests.Unit.Progression.FameSystemLoseTests" runstate="Runnable" seed="507208514" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000263" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1158" name="test_fameSystem_loseFame_decreasesFameCorrectly" fullname="BeTheKing.Tests.Unit.Progression.FameSystemLoseTests.test_fameSystem_loseFame_decreasesFameCorrectly" methodname="test_fameSystem_loseFame_decreasesFameCorrectly" classname="BeTheKing.Tests.Unit.Progression.FameSystemLoseTests" runstate="Runnable" seed="922219045" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000139" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1160" name="test_fameSystem_loseFame_exactZeroResult" fullname="BeTheKing.Tests.Unit.Progression.FameSystemLoseTests.test_fameSystem_loseFame_exactZeroResult" methodname="test_fameSystem_loseFame_exactZeroResult" classname="BeTheKing.Tests.Unit.Progression.FameSystemLoseTests" runstate="Runnable" seed="1892823250" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000121" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1177" name="LevelSystemLevelUpStatTests" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemLevelUpStatTests" classname="BeTheKing.Tests.Unit.Progression.LevelSystemLevelUpStatTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002615" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1178" name="test_levelSystem_levelUp_appliesCorrectStatDeltas" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemLevelUpStatTests.test_levelSystem_levelUp_appliesCorrectStatDeltas" methodname="test_levelSystem_levelUp_appliesCorrectStatDeltas" classname="BeTheKing.Tests.Unit.Progression.LevelSystemLevelUpStatTests" runstate="Runnable" seed="1493296385" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000799" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1179" name="test_levelSystem_singleGainXP_maxOneLevelUp" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemLevelUpStatTests.test_levelSystem_singleGainXP_maxOneLevelUp" methodname="test_levelSystem_singleGainXP_maxOneLevelUp" classname="BeTheKing.Tests.Unit.Progression.LevelSystemLevelUpStatTests" runstate="Runnable" seed="1652078250" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000165" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1180" name="LevelSystemMultiPlayerTests" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemMultiPlayerTests" classname="BeTheKing.Tests.Unit.Progression.LevelSystemMultiPlayerTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001744" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1181" name="test_levelSystem_multipleClients_independentTracking" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemMultiPlayerTests.test_levelSystem_multipleClients_independentTracking" methodname="test_levelSystem_multipleClients_independentTracking" classname="BeTheKing.Tests.Unit.Progression.LevelSystemMultiPlayerTests" runstate="Runnable" seed="1429176406" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000243" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1182" name="LevelSystemNoDailyLimitTests" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemNoDailyLimitTests" classname="BeTheKing.Tests.Unit.Progression.LevelSystemNoDailyLimitTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.001775" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1183" name="test_levelSystem_noDailyLimit_multipleLeveUpsAllowed" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemNoDailyLimitTests.test_levelSystem_noDailyLimit_multipleLeveUpsAllowed" methodname="test_levelSystem_noDailyLimit_multipleLeveUpsAllowed" classname="BeTheKing.Tests.Unit.Progression.LevelSystemNoDailyLimitTests" runstate="Runnable" seed="1997171915" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000238" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1174" name="LevelSystemScalingXPTests" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemScalingXPTests" classname="BeTheKing.Tests.Unit.Progression.LevelSystemScalingXPTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.003566" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1176" name="test_levelSystem_higherLevel_requiresMoreXP" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemScalingXPTests.test_levelSystem_higherLevel_requiresMoreXP" methodname="test_levelSystem_higherLevel_requiresMoreXP" classname="BeTheKing.Tests.Unit.Progression.LevelSystemScalingXPTests" runstate="Runnable" seed="623549108" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000304" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1175" name="test_levelSystem_xpToNextLevel_scalingFormula" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemScalingXPTests.test_levelSystem_xpToNextLevel_scalingFormula" methodname="test_levelSystem_xpToNextLevel_scalingFormula" classname="BeTheKing.Tests.Unit.Progression.LevelSystemScalingXPTests" runstate="Runnable" seed="1262465130" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000163" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1169" name="LevelSystemXPAccumulationTests" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests" classname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.002448" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1170" name="test_levelSystem_gainXP_belowThreshold_noLevelUp" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests.test_levelSystem_gainXP_belowThreshold_noLevelUp" methodname="test_levelSystem_gainXP_belowThreshold_noLevelUp" classname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests" runstate="Runnable" seed="698524312" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000254" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1171" name="test_levelSystem_gainXP_exactThreshold_levelsUp" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests.test_levelSystem_gainXP_exactThreshold_levelsUp" methodname="test_levelSystem_gainXP_exactThreshold_levelsUp" classname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests" runstate="Runnable" seed="1198011321" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000188" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1172" name="test_levelSystem_gainXP_exceedsThreshold_carryOverXP" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests.test_levelSystem_gainXP_exceedsThreshold_carryOverXP" methodname="test_levelSystem_gainXP_exceedsThreshold_carryOverXP" classname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests" runstate="Runnable" seed="2124949781" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000150" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1173" name="test_levelSystem_multipleGainXP_accumulates" fullname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests.test_levelSystem_multipleGainXP_accumulates" methodname="test_levelSystem_multipleGainXP_accumulates" classname="BeTheKing.Tests.Unit.Progression.LevelSystemXPAccumulationTests" runstate="Runnable" seed="305156359" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.000169" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/Xernis/AppData/LocalLow/DefaultCompany/BeTheKing\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
