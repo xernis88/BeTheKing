@@ -21,16 +21,16 @@
 
 | # | 작업 | 상태 | 비고 |
 |---|------|------|------|
-| A-01 | PlayerManager._playerPrefab → PlayerObject.prefab 연결 | ⬜ Todo | `_DevScene.unity:843` fileID:0 |
-| A-02 | ThroneZoneManager — 씬에 GameObject 추가 + Inspector 연결 | ⬜ Todo | 씬에 없음 |
-| A-03 | RoyalGaugeSystem — 씬에 GameObject 추가 + 참조 연결 | ⬜ Todo | 씬에 없음 |
-| A-04 | VictoryManager — 씬에 GameObject 추가 + 참조 연결 | ⬜ Todo | 씬에 없음 |
-| A-05 | DisguiseSystem — 씬에 GameObject 추가 + 참조 연결 | ⬜ Todo | 씬에 없음. 이전 커밋에서 회귀 의심 |
-| A-06 | LootManager — 씬에 GameObject 추가 | ⬜ Todo | 씬에 없음 |
-| A-07 | NPCManager._zoneBounds 4구역 설정 | ⬜ Todo | 현재 [] → 원점 폴백 |
-| A-08 | PrinceNpc.prefab._throneZone 연결 | ⬜ Todo | fileID:0 → Day3 대관식 NRE |
-| A-09 | NavMesh 재베이크 — Surface 범위 확대 (10 → 300 유닛) | ⬜ Todo | 현재 10유닛 vs 스폰 237유닛 |
-| A-10 | NavMeshBakeHelper 미추적 파일 확인 및 처리 | ⬜ Todo | git status에 미추적 상태 |
+| A-01 | PlayerManager._playerPrefab → PlayerObject.prefab 연결 | ✅ Done | 2026-06-03, 5baaf1d |
+| A-02 | ThroneZoneManager — 씬에 GameObject 추가 + NetworkObject + 참조 연결 | ✅ Done | 2026-06-03, 5baaf1d |
+| A-03 | RoyalGaugeSystem — 씬에 GameObject 추가 + NetworkObject | ✅ Done | 2026-06-03, 5baaf1d |
+| A-04 | VictoryManager — 씬에 GameObject 추가 + NetworkObject + _royalGaugeSystem | ✅ Done | 2026-06-03, 5baaf1d |
+| A-05 | DisguiseSystem — 씬에 GameObject 추가 + NetworkObject | ✅ Done | 2026-06-03, 5baaf1d |
+| A-06 | LootManager + CoronationTrigger 씬 추가 + NetworkObject + 크로스 레퍼런스 | ✅ Done | 2026-06-03, 5baaf1d |
+| A-07 | NPCManager._zoneBounds 4구역 설정 | ✅ Done | 2026-06-03, North/East/South/West/Central |
+| A-08 | PrinceNpc.prefab._throneZone 연결 | ⬜ Todo (Low) | Day3 대관식 전까지 미임박. null-safe |
+| A-09 | NavMesh 리베이크 | ✅ Done | 2026-06-03, NavMeshBakeHelper 메뉴 실행 |
+| A-10 | NavMeshBakeHelper.cs 커밋 등록 | ✅ Done | 2026-06-03, 5baaf1d |
 
 ---
 
@@ -85,9 +85,9 @@
 
 ## 현재 상태 요약 (2026-06-03)
 
-- **플레이어빌리티 단계**: Phase A (플레이 불가)
+- **플레이어빌리티 단계**: Phase A 완료 → Phase B 대기
 - **테스트**: 244/244 PASS
-- **다음 목표**: Phase A 씬 연결 작업 → Phase B 플레이어 이동
+- **다음 목표**: Phase B — PlayerObject.prefab 재구성 + PlayerController + NetworkTransform
 
 **Phase B 진입 체크리스트** (에이전트 자가 검증):
 - [ ] 빌드 기동 → DevNetworkHUD Host Start → Start Game → InGame
