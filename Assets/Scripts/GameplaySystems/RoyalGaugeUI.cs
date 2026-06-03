@@ -91,7 +91,7 @@ namespace BeTheKing.GameplaySystems
             _netObj = GetComponentInParent<NetworkObject>();
 
             // RoyalGaugeSystem.MaxGauge를 live-read하여 Inspector 튜닝값 동기화.
-            _gaugeSystem = FindObjectOfType<RoyalGaugeSystem>();
+            _gaugeSystem = FindAnyObjectByType<RoyalGaugeSystem>();
 
             if (_gaugeRoot != null)
                 _gaugeRoot.SetActive(false);

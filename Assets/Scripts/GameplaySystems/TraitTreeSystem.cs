@@ -65,10 +65,11 @@ namespace BeTheKing.GameplaySystems
             Instance = this;
         }
 
-        private void OnDestroy()
+        public override void OnDestroy()
         {
             if (Instance == this)
                 Instance = null;
+            base.OnDestroy();
         }
 
         // ── 공개 API ──────────────────────────────────────────────────────────
@@ -98,8 +99,8 @@ namespace BeTheKing.GameplaySystems
         /// </summary>
         /// <param name="direction">투자할 특성 방향.</param>
         /// <param name="rpcParams">NGO가 주입하는 RPC 메타데이터. SenderClientId 추출에 사용.</param>
-        [ServerRpc(RequireOwnership = false)]
-        public void InvestPointServerRpc(TraitDirection direction, ServerRpcParams rpcParams = default)
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        public void InvestPointServerRpc(TraitDirection direction, RpcParams rpcParams = default)
         {
             ulong clientId = rpcParams.Receive.SenderClientId;
             if (!_traitPoints.TryGetValue(clientId, out var pts) || pts.Available <= 0)

@@ -162,8 +162,8 @@ namespace BeTheKing.GameplaySystems
         /// </summary>
         /// <param name="currentAngle">클라이언트가 제출하는 현재 게이지 각도(도).</param>
         /// <param name="rpcParams">NGO가 주입하는 RPC 메타데이터. SenderClientId 추출에 사용.</param>
-        [ServerRpc(RequireOwnership = false)]
-        public void SubmitInputServerRpc(float currentAngle, ServerRpcParams rpcParams = default)
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        public void SubmitInputServerRpc(float currentAngle, RpcParams rpcParams = default)
         {
             ulong clientId = rpcParams.Receive.SenderClientId;
             if (!_activeSessions.TryGetValue(clientId, out var state) || !state.IsActive)

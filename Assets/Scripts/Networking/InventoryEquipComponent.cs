@@ -204,8 +204,8 @@ namespace BeTheKing.Networking
 
         // ── ServerRpc: 복장 ─────────────────────────────────────────────────────
 
-        [ServerRpc(RequireOwnership = true)]
-        private void EquipCostumeServerRpc(FixedString64Bytes costumeInstanceId, ServerRpcParams p = default)
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void EquipCostumeServerRpc(FixedString64Bytes costumeInstanceId, RpcParams p = default)
         {
             ulong senderId = p.Receive.SenderClientId;
 
@@ -236,8 +236,8 @@ namespace BeTheKing.Networking
             ReplyTo(senderId, EquipSlot.Costume, EquipResult.Success);
         }
 
-        [ServerRpc(RequireOwnership = true)]
-        private void UnequipCostumeServerRpc(ServerRpcParams p = default)
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void UnequipCostumeServerRpc(RpcParams p = default)
         {
             ulong senderId = p.Receive.SenderClientId;
             if (!PassRateLimit(senderId)) return;
@@ -254,8 +254,8 @@ namespace BeTheKing.Networking
 
         // ── ServerRpc: 무기 ─────────────────────────────────────────────────────
 
-        [ServerRpc(RequireOwnership = true)]
-        private void EquipWeaponServerRpc(FixedString64Bytes weaponInstanceId, ServerRpcParams p = default)
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void EquipWeaponServerRpc(FixedString64Bytes weaponInstanceId, RpcParams p = default)
         {
             ulong senderId = p.Receive.SenderClientId;
             if (!PassRateLimit(senderId)) return;
@@ -289,8 +289,8 @@ namespace BeTheKing.Networking
             ReplyTo(senderId, EquipSlot.Weapon, EquipResult.Success);
         }
 
-        [ServerRpc(RequireOwnership = true)]
-        private void UnequipWeaponServerRpc(ServerRpcParams p = default)
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void UnequipWeaponServerRpc(RpcParams p = default)
         {
             ulong senderId = p.Receive.SenderClientId;
             if (!PassRateLimit(senderId)) return;
@@ -310,8 +310,8 @@ namespace BeTheKing.Networking
 
         // ── ServerRpc: 특성 투자 ─────────────────────────────────────────────────
 
-        [ServerRpc(RequireOwnership = true)]
-        private void InvestTraitNodeServerRpc(FixedString64Bytes nodeId, ServerRpcParams p = default)
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void InvestTraitNodeServerRpc(FixedString64Bytes nodeId, RpcParams p = default)
         {
             ulong senderId = p.Receive.SenderClientId;
             if (!PassRateLimit(senderId)) return;

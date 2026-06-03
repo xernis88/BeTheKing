@@ -55,7 +55,7 @@ namespace BeTheKing.Editor
             ground.transform.localScale = new Vector3(10f, 1f, 10f); // 100 × 100 m
             GameObjectUtility.SetStaticEditorFlags(
                 ground,
-                StaticEditorFlags.ContributeGI | StaticEditorFlags.NavigationStatic);
+                StaticEditorFlags.ContributeGI);
 
             // ── NGO NetworkManager ─────────────────────────────────────────────
             // TECH-001 인수조건: NetworkManager 배치

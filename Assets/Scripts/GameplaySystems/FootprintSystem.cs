@@ -64,7 +64,7 @@ namespace BeTheKing.GameplaySystems
         /// <see cref="_lifetime"/>초 후 자동 Despawn된다.
         /// </summary>
         /// <param name="pos">발자국을 생성할 월드 좌표.</param>
-        [ServerRpc(RequireOwnership = false)]
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         public void SpawnFootprintServerRpc(Vector3 pos)
         {
             NetworkObject fp = Instantiate(_footprintPrefab, pos, Quaternion.identity);

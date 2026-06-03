@@ -54,7 +54,9 @@ namespace BeTheKing.GameplaySystems
 
         [SerializeField]
         [Tooltip("발각 시 도둑에게 적용할 피해량. CombatSystem 연동 후 사용됨.")]
+#pragma warning disable CS0414
         private float _failureDamage = 20f;
+#pragma warning restore CS0414
 
         [SerializeField]
         [Tooltip("발각 시 도둑에게 부과할 명성치 패널티.")]

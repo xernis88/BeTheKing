@@ -42,7 +42,9 @@ namespace BeTheKing.GameplaySystems
         [SerializeField] private float _moveSpeed = 3.5f;
 
         [Tooltip("기본 공격 데미지. 기본 15. CombatSystem 연동 시 교체.")]
+#pragma warning disable CS0414
         [SerializeField] private float _attackDamage = 15f;
+#pragma warning restore CS0414
 
         [Tooltip("최대 체력. 기본 100.")]
         [SerializeField] private float _maxHp = 100f;
