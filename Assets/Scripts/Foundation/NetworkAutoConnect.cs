@@ -14,7 +14,7 @@ namespace BeTheKing.Foundation
     public class NetworkAutoConnect : MonoBehaviour
     {
         [SerializeField] private string _defaultHostIp = "127.0.0.1";
-        [SerializeField] private ushort _defaultPort = 7777;
+        [SerializeField] private ushort _defaultPort = 7778;
 
         private void Start()
         {
