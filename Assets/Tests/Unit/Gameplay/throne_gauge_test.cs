@@ -47,6 +47,10 @@ namespace BeTheKing.Tests.Unit.Gameplay
         // 승리 후 재발화 방지 플래그
         private bool _victoryDeclared;
 
+        // DEBT-001: RPC throttle
+        public const float SyncInterval = 0.1f;
+        internal float _syncTimer;
+
         public TestableRoyalGaugeSystem(float maxGauge = 120f)
         {
             MaxGauge = maxGauge;
@@ -84,6 +88,11 @@ namespace BeTheKing.Tests.Unit.Gameplay
             if (_inZone.Count == 0) return;
             if (_victoryDeclared) return;
 
+            _syncTimer += deltaTime;
+            bool shouldSync = _syncTimer >= SyncInterval;
+            if (shouldSync)
+                _syncTimer = 0f;
+
             ulong? victoryWinner = null;
 
             foreach (ulong clientId in _inZone)
@@ -91,22 +100,23 @@ namespace BeTheKing.Tests.Unit.Gameplay
                 float newGauge = _gauges.GetValueOrDefault(clientId, 0f) + deltaTime;
                 _gauges[clientId] = newGauge;
 
-                SyncGaugeClientRpc(clientId, newGauge, _cumulative.GetValueOrDefault(clientId, 0f));
-
                 if (newGauge >= MaxGauge)
                 {
                     victoryWinner = clientId;
                     break;
                 }
+
+                if (shouldSync)
+                    SyncGaugeClientRpc(clientId, newGauge, _cumulative.GetValueOrDefault(clientId, 0f));
             }
 
             if (victoryWinner.HasValue)
             {
                 _victoryDeclared = true;
-
                 ulong winner = victoryWinner.Value;
-                _cumulative[winner] = _cumulative.GetValueOrDefault(winner, 0f) + _gauges[winner];
-
+                _gauges[winner] = MaxGauge; // overshoot 클램프
+                _cumulative[winner] = _cumulative.GetValueOrDefault(winner, 0f) + MaxGauge;
+                SyncGaugeClientRpc(winner, MaxGauge, _cumulative[winner]);
                 OnVictoryConditionMet?.Invoke(winner, VictoryReason.GaugeFull);
             }
         }
@@ -552,6 +562,173 @@ namespace BeTheKing.Tests.Unit.Gameplay
             // Assert
             Assert.IsNull(winner,
                 "추적된 플레이어가 없을 때 GetHighestCumulativePlayer()는 null을 반환해야 한다.");
+        }
+    }
+
+    // ──────────────────────────────────────────────────────────
+    // TC-DEBT001: RPC Throttle — 0.1s 인터벌 (DEBT-001)
+    // AC: SyncGaugeClientRpc 0.1s 인터벌, 4명 기준 초당 RPC 240→40
+    // ──────────────────────────────────────────────────────────
+
+    [TestFixture]
+    [Category("RoyalGaugeSystem")]
+    public class ThroneGaugeRpcThrottleTests
+    {
+        private TestableRoyalGaugeSystem _gauge;
+        private const ulong ClientA = 1UL;
+        private const ulong ClientB = 2UL;
+        private const ulong ClientC = 3UL;
+        private const ulong ClientD = 4UL;
+
+        [SetUp]
+        public void SetUp() => _gauge = new TestableRoyalGaugeSystem();
+
+        /// <summary>TC-DEBT001-1: deltaTime(0.09s) < SyncInterval → RPC 미발행.</summary>
+        [Test]
+        public void test_rpcThrottle_tickBelowInterval_noRpcSent()
+        {
+            // Arrange
+            _gauge.OnPlayerEnter(ClientA);
+            _gauge.ResetSyncCount();
+
+            // Act
+            _gauge.Tick(0.09f);
+
+            // Assert
+            Assert.AreEqual(0, _gauge.SyncCallCount,
+                "0.09s Tick은 SyncInterval(0.1s)에 미달하여 RPC를 발행하지 않아야 한다.");
+        }
+
+        /// <summary>TC-DEBT001-2: deltaTime(0.1s) = SyncInterval → RPC 1회 발행.</summary>
+        [Test]
+        public void test_rpcThrottle_tickAtInterval_rpcSentOnce()
+        {
+            // Arrange
+            _gauge.OnPlayerEnter(ClientA);
+            _gauge.ResetSyncCount();
+
+            // Act
+            _gauge.Tick(0.1f);
+
+            // Assert
+            Assert.AreEqual(1, _gauge.SyncCallCount,
+                "0.1s Tick은 SyncInterval 도달로 RPC 1회 발행해야 한다.");
+        }
+
+        /// <summary>TC-DEBT001-3: 두 Tick 누적(0.09+0.02=0.11s) → RPC 1회 발행.</summary>
+        [Test]
+        public void test_rpcThrottle_twoTicksAccumulating_rpcSentWhenIntervalReached()
+        {
+            // Arrange
+            _gauge.OnPlayerEnter(ClientA);
+            _gauge.ResetSyncCount();
+
+            // Act
+            _gauge.Tick(0.09f); // timer = 0.09, 미발행
+            _gauge.Tick(0.02f); // timer = 0.11 >= 0.1, 발행!
+
+            // Assert
+            Assert.AreEqual(1, _gauge.SyncCallCount,
+                "두 Tick 누적으로 SyncInterval 초과 시 RPC 1회 발행해야 한다.");
+        }
+
+        /// <summary>TC-DEBT001-4: 0.1s Tick × 3 → RPC 3회 발행 (인터벌 3주기).</summary>
+        [Test]
+        public void test_rpcThrottle_threeIntervals_threeRpcsSent()
+        {
+            // Arrange
+            _gauge.OnPlayerEnter(ClientA);
+            _gauge.ResetSyncCount();
+
+            // Act
+            _gauge.Tick(0.1f);
+            _gauge.Tick(0.1f);
+            _gauge.Tick(0.1f);
+
+            // Assert
+            Assert.AreEqual(3, _gauge.SyncCallCount,
+                "0.1s Tick 3회 → SyncInterval 3주기 = RPC 3회 발행해야 한다.");
+        }
+
+        /// <summary>TC-DEBT001-5: 4명 동시, 0.1s Tick 1회 → RPC 4회 (플레이어당 1회).</summary>
+        [Test]
+        public void test_rpcThrottle_fourPlayers_oneInterval_fourRpcsSent()
+        {
+            // Arrange
+            _gauge.OnPlayerEnter(ClientA);
+            _gauge.OnPlayerEnter(ClientB);
+            _gauge.OnPlayerEnter(ClientC);
+            _gauge.OnPlayerEnter(ClientD);
+            _gauge.ResetSyncCount();
+
+            // Act — 1 인터벌 (0.1s)
+            _gauge.Tick(0.1f);
+
+            // Assert — 플레이어 4명 × 1회 = 4 RPCs
+            Assert.AreEqual(4, _gauge.SyncCallCount,
+                "4명 동시, 인터벌 1회 도달 → 플레이어당 1회 = 총 4회 RPC 발행해야 한다.");
+        }
+
+        /// <summary>TC-DEBT001-6: 4명 동시, 10 인터벌(1s) → 초당 40 RPC (AC: 240→40).</summary>
+        [Test]
+        public void test_rpcThrottle_fourPlayers_1Second_fortyRpcsTotal()
+        {
+            // Arrange
+            _gauge.OnPlayerEnter(ClientA);
+            _gauge.OnPlayerEnter(ClientB);
+            _gauge.OnPlayerEnter(ClientC);
+            _gauge.OnPlayerEnter(ClientD);
+            _gauge.ResetSyncCount();
+
+            // Act — 1s 시뮬레이션 (0.1s Tick × 10)
+            for (int i = 0; i < 10; i++)
+                _gauge.Tick(0.1f);
+
+            // Assert — 4명 × 10회 = 40 (AC: 초당 RPC 240→40)
+            Assert.AreEqual(40, _gauge.SyncCallCount,
+                "4명 × 10 인터벌(1s) = 초당 40 RPC이어야 한다 (스로틀 미적용 시 240).");
+        }
+
+        /// <summary>TC-DEBT001-7: 스로틀 미발행 프레임에 게이지 120 도달 → 강제 sync 1회 발행 (B1 회귀 방지).</summary>
+        [Test]
+        public void test_rpcThrottle_victoryInNonSyncFrame_forcedSyncSent()
+        {
+            // Arrange — 타이머 = 0 (인터벌 초기), 게이지 = 119.95 (두 번의 sub-interval Tick으로 120 돌파)
+            bool victoryCalled = false;
+            _gauge.OnVictoryConditionMet += (_, __) => victoryCalled = true;
+            _gauge._gauges[ClientA] = 119.95f;
+            _gauge._inZone.Add(ClientA);
+            _gauge.ResetSyncCount();
+
+            // Act — 두 Tick 모두 timer < SyncInterval (0.03 + 0.03 = 0.06 < 0.1)
+            _gauge.Tick(0.03f); // timer=0.03, gauge=119.98, no sync
+            Assert.AreEqual(0, _gauge.SyncCallCount, "인터벌 미달 첫 Tick: RPC 없음");
+
+            _gauge.Tick(0.03f); // timer=0.06, gauge=120.01 → VICTORY (shouldSync=false)
+
+            // Assert — 승리 시 강제 sync 1회 발행, 클라이언트가 MaxGauge를 수신
+            Assert.IsTrue(victoryCalled, "승리 조건이 충족되어야 한다.");
+            Assert.AreEqual(1, _gauge.SyncCallCount,
+                "스로틀 미발행 프레임 승리 시에도 강제 sync 1회 발행해야 한다 (B1 회귀 방지).");
+            Assert.AreEqual(_gauge.MaxGauge, _gauge.LastSyncCall.gauge, 0.001f,
+                "최종 sync gauge 파라미터가 MaxGauge(120)여야 한다 (overshoot 클램프).");
+        }
+
+        /// <summary>TC-DEBT001-8: OnPlayerExit는 스로틀 무관 즉시 RPC 발행.</summary>
+        [Test]
+        public void test_rpcThrottle_playerExit_immediateRpcRegardlessOfThrottle()
+        {
+            // Arrange — 타이머 = 0 (인터벌 미달 상태), Tick 없이 Exit만 호출
+            _gauge._gauges[ClientA] = 50f;
+            _gauge._inZone.Add(ClientA);
+            _gauge.ResetSyncCount();
+
+            // Act
+            _gauge.OnPlayerExit(ClientA);
+
+            // Assert
+            Assert.AreEqual(1, _gauge.SyncCallCount,
+                "OnPlayerExit는 SyncInterval과 무관하게 즉시 RPC 1회 발행해야 한다.");
         }
     }
 }

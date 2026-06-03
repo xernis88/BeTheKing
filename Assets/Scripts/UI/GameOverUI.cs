@@ -47,8 +47,14 @@ namespace BeTheKing.UI
         [Header("Button")]
         [SerializeField] private Button _lobbyButton;
 
+        [Header("Scene")]
+        [SerializeField] private string _lobbySceneName = "Lobby";
+
         // 로컬 플레이어의 마지막 수신 누적 왕권 포인트
         private float _localCumulativeGauge;
+
+        // 화면 중복 표시 방지 (사망·승리 이벤트 재발행 대응)
+        private bool _screenShown;
 
         // ── Lifecycle ──────────────────────────────────────────────────────────
 
@@ -97,6 +103,8 @@ namespace BeTheKing.UI
 
         private void ShowDeathScreen()
         {
+            if (_screenShown) return;
+            _screenShown = true;
             _deathPanel?.SetActive(true);
 
             float elapsed = SessionTimeManager.Instance != null
@@ -113,6 +121,8 @@ namespace BeTheKing.UI
 
         private void ShowVictoryScreen()
         {
+            if (_screenShown) return;
+            _screenShown = true;
             _victoryPanel?.SetActive(true);
             if (_lobbyButton != null) _lobbyButton.interactable = true;
         }
@@ -131,7 +141,7 @@ namespace BeTheKing.UI
         private IEnumerator LoadLobbyNextFrame()
         {
             yield return null; // NGO Shutdown 완료 후 씬 전환
-            SceneManager.LoadScene("Lobby");
+            SceneManager.LoadScene(_lobbySceneName);
         }
 
         // ── Helper ─────────────────────────────────────────────────────────────

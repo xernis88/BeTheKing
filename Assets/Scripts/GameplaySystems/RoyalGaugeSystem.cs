@@ -83,6 +83,10 @@ namespace BeTheKing.GameplaySystems
         // _victoryDeclared: 승리 이벤트가 한 번 발행된 이후 추가 발행을 방지
         private bool _victoryDeclared;
 
+        // DEBT-001: RPC throttle — 0.1s 인터벌, 4명 기준 초당 RPC 240→40
+        private const float SyncInterval = 0.1f;
+        private float _syncTimer;
+
         // ── 플레이어 진입 / 이탈 ───────────────────────────────────────────────
 
         /// <summary>
@@ -135,6 +139,11 @@ namespace BeTheKing.GameplaySystems
             if (_inZone.Count == 0) return;
             if (_victoryDeclared) return;
 
+            _syncTimer += deltaTime;
+            bool shouldSync = _syncTimer >= SyncInterval;
+            if (shouldSync)
+                _syncTimer = 0f;
+
             // foreach 순회 중 컬렉션 수정 금지 — 승리 판정은 루프 종료 후 처리
             ulong? victoryWinner = null;
 
@@ -143,23 +152,23 @@ namespace BeTheKing.GameplaySystems
                 float newGauge = _gauges.GetValueOrDefault(clientId, 0f) + deltaTime;
                 _gauges[clientId] = newGauge;
 
-                SyncGaugeClientRpc(clientId, newGauge, _cumulative.GetValueOrDefault(clientId, 0f));
-
                 if (newGauge >= _maxGauge)
                 {
                     victoryWinner = clientId;
                     break; // 한 프레임에 한 명만 처리 (SortedSet으로 결정적 순서 보장)
                 }
+
+                if (shouldSync)
+                    SyncGaugeClientRpc(clientId, newGauge, _cumulative.GetValueOrDefault(clientId, 0f));
             }
 
             if (victoryWinner.HasValue)
             {
                 _victoryDeclared = true;
-
-                // 승리 시점 게이지를 누적에 반영 (이탈 없이 승리한 경우 cumulative 보정)
                 ulong winner = victoryWinner.Value;
-                _cumulative[winner] = _cumulative.GetValueOrDefault(winner, 0f) + _gauges[winner];
-
+                _gauges[winner] = _maxGauge; // overshoot 클램프
+                _cumulative[winner] = _cumulative.GetValueOrDefault(winner, 0f) + _maxGauge;
+                SyncGaugeClientRpc(winner, _maxGauge, _cumulative[winner]); // 스로틀 무관 최종값 강제 동기화
                 OnVictoryConditionMet?.Invoke(winner, VictoryReason.GaugeFull);
             }
         }

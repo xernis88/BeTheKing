@@ -2,91 +2,86 @@
 
 <!-- STATUS -->
 Epic: Polish
-Feature: NPC 프리팹 + 위장 시스템
-Task: POLISH-001 (NPC 프리팹 3종) — 다음 세션 시작 지점
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
 <!-- /STATUS -->
 
-## 현재 포커스 (2026-06-01 업데이트)
+## 현재 포커스 (2026-06-03 업데이트)
 
 **Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
-오늘 세션: Unity URP 패키지 캐시 버그 수정 완료. 게임 개발 작업 재개 가능 상태.
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
 
 ---
 
-## 다음 세션 시작 순서
+## Sprint 7 현황 (2026-06-03 기준)
 
-### Step 1 — 즉시 시작 가능: POLISH-001
-```
-/dev-story production/sprints/sprint-007.md#POLISH-001
-```
-**작업 내용:**
-- Capsule 프리팹 3종 생성: CivilianNPC, AssassinNPC, PrinceNPC
-- 직업별 색상 머티리얼 3~4종
-- NPCManager Inspector에 `_civilianPrefab` / `_assassinPrefab` / `_princePrefab` 연결
-- Play Mode에서 NPC 스폰 확인 (NpcPlacementConfig CivilianPerZone=1, ≤5 NPC)
-
-**관련 파일:**
-- `BeTheKing/Assets/Scripts/CoreServices/NPCManager.cs`
-- `BeTheKing/Assets/Scripts/GameplaySystems/CivilianNPCAI.cs`
-- `design/NPC.md` — NPC FSM 설계 기준
-- `production/epics/epic-gameplay-systems/story-007-assassin-npc-ai.md`
-
-### Step 2 — POLISH-001 완료 후: POLISH-002
-```
-/dev-story production/sprints/sprint-007.md#POLISH-002
-```
-DisguiseSystem MVP: 플레이어 직업 ID → CivilianNpc 색상 매칭
-
-### Step 3 — 병렬 가능 (사용자 직접): PROF-001
-Unity Profiler 베이스라인 캡처 (POLISH-001 완료 후)
-- Host 모드 + MVP config (≤5 NPC)
-- `production/qa/profiler-baseline-sprint7.md` 생성
-
-### Step 4 — Should Have (시간 여유 시)
-- `ART-001`: `/art-bible` → `design/art/art-bible.md`
-- `UX-001`: `/ux-design hud` → `design/ux/hud.md`
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
 
 ---
 
-## 오늘 세션 완료 내역 (2026-06-01)
+## 다음 세션 최우선: PLAY-003
 
-### URP 캐시 버그 수정
-- **증상**: Unity 캐시 삭제 후 4개 컴파일 오류 (`CS0234` `CS0246` — URP 타입 없음)
-- **근본 원인**: `add_package`로 URP registry 버전이 잘못 설치됨. 이 프로젝트 URP는 `source: "builtin"` (Unity 설치 내장)인데, registry 버전의 asmdef 의존성 GUID 2개가 built-in 생태계에 없어서 컴파일 파이프라인 전체에서 URP Runtime이 제외됨.
-- **해결**: registry 버전 PackageCache 삭제 → built-in URP 강제 재임포트 (`ImportAsset` + `ImportRecursive | ForceUpdate`)
-- **상세**: `docs/주요-버그.md` BUG-001 참조
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
 
-### 버그 아카이브 생성
-- `docs/주요-버그.md` — 주요 버그 아카이브 신규 생성 (BUG-001 수록)
-- `CLAUDE.md` — 버그 아카이브 링크 추가
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
 
 ---
 
-## Sprint 7 현황 (2026-06-01 기준)
+## GATE-002 판정 요약 (2026-06-03)
 
-| Task | 상태 | 비고 |
-|------|------|------|
-| POLISH-001 | ⬜ 미시작 | 다음 세션 1순위 |
-| POLISH-002 | ⬜ 미시작 | POLISH-001 후 |
-| PROF-001 | ⬜ 미시작 | 사용자 직접, POLISH-001 후 병렬 |
-| PLAY-002 | ⬜ 미시작 | 사용자 직접 |
-| GATE-002 | ⬜ 미시작 | PROF-001, PLAY-002 후 |
-| ART-001 | ⬜ 미시작 | Should |
-| UX-001 | ⬜ 미시작 | Should |
-| PLAY-003 | ⬜ 미시작 | Should |
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
 
 ---
 
 ## 중요 컨텍스트
 
-- `production/review-mode.txt` = "full" (디렉터 패널 자동 실행)
-- `production/stage.txt` = "Polish" (2026-05-31 게이트 통과)
-- Unity 버전: 6000.4.9f1 / URP 17.4.0 (built-in)
-- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지. built-in이므로 수동 설치 불가.
-- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect 탑재)
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
 - 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
-- tech-debt-register.md에 기록된 주요 부채:
-  - VE-002/003 ClientRpc 이벤트 패턴
-  - _alivePlayers 휘발 이슈
-  - RoyalGaugeSystem RPC throttle (DEBT-001)
-  - GameOverUI 가드 (DEBT-002)
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩

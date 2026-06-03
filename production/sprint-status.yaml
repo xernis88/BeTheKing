@@ -14,7 +14,7 @@ goal: "Production→Polish 게이트 블로커 해소 (NPC 군중·위장·성�
 start: "2026-06-01"
 end: "2026-06-14"
 generated: "2026-05-31"
-updated: "2026-05-31"
+updated: "2026-06-03"  # DEBT-001 done
 
 stories:
   - id: "POLISH-001"
@@ -61,11 +61,11 @@ stories:
     name: "/gate-check Production→Polish 재실행"
     file: "production/sprints/sprint-007.md"
     priority: must-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 0.25
-    blocker: "PROF-001, PLAY-002 완료 후"
-    completed: ""
+    blocker: ""
+    completed: "2026-06-03"
 
   - id: "ART-001"
     name: "art-bible 최소판"
@@ -101,28 +101,28 @@ stories:
     name: "RoyalGaugeSystem RPC throttle"
     file: "production/sprints/sprint-007.md"
     priority: nice-to-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 0.25
     blocker: ""
-    completed: ""
+    completed: "2026-06-03"
 
   - id: "DEBT-002"
     name: "GameOverUI 가드 + 씬 이름 상수화"
     file: "production/sprints/sprint-007.md"
     priority: nice-to-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 0.25
     blocker: ""
-    completed: ""
+    completed: "2026-06-03"
 
   - id: "UX-002"
     name: "design/ux/interaction-patterns.md 시작"
     file: "production/sprints/sprint-007.md"
     priority: nice-to-have
-    status: backlog
+    status: done
     owner: ""
     estimate_days: 0.25
     blocker: ""
-    completed: ""
+    completed: "2026-06-03"
