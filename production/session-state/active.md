@@ -6,15 +6,10 @@ Feature: Sprint 7 완료
 Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
 <!-- /STATUS -->
 
-## 현재 포커스 (2026-06-03 감사 후 업데이트)
+## 현재 포커스 (2026-06-04 업데이트)
 
-**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
-**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
-
-## 현재 포커스 (2026-06-03 업데이트)
-
-**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
-오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+**Sprint 7 완료 수순. Polish 페이즈.**  
+오늘 세션: PlayerController 물리 제거 + C-00~C-04 완료 (HP 사망 모델, HealthSystem, 사망 체인, ThroneZone). 151/151 PASS.
 
 ---
 
@@ -28,12 +23,18 @@ Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
 | PLAY-002 | ✅ done | 2026-05-31 |
 | GATE-002 | ✅ done | 2026-06-03 |
 | **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| **C-00~C-04** | ✅ done | 2026-06-04 — HP 사망 모델 완성 |
 | ART-001 | ✅ done (art-bible) | 이전 세션 |
 | UX-001 | ✅ done (hud.md) | 이전 세션 |
 
 ---
 
-## 다음 세션 최우선: PLAY-003
+## 다음 세션 최우선: B-06 → PLAY-003
+
+**B-06**: PlayerObject.prefab에 HealthSystem 추가됨 + CharacterController 제거됨.
+빌드 재생성 후 InGame→WASD 이동 + 피격 사망 동작 확인 필요.
+
+## 다음 세션 이후: PLAY-003
 
 **PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
 - 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨

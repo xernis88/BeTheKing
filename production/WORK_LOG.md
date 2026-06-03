@@ -43,7 +43,7 @@
 | B-01 | PlayerObject.prefab 재구성 | ✅ Done | 2026-06-03, 4ada27a — CharacterController+NetworkTransform+StaminaSystem+WeaponSystem+MovementSystem |
 | B-02 | NetworkTransform → PlayerObject.prefab | ✅ Done | 2026-06-03, 4ada27a |
 | B-03 | NetworkTransform → NPC 3종 프리팹 | ✅ Done | 2026-06-03, 4ada27a — CivilianNpc/AssassinNpc/PrinceNpc |
-| B-04 | PlayerController 신설 | ✅ Done | 2026-06-03, 4ada27a — WASD+Shift+Q/E/R+F, ServerRpc, 중력, 카메라 상대 |
+| B-04 | PlayerController 신설 | ✅ Done | 2026-06-04 재수정 — 물리/중력 제거, 월드축 직접 이동, CharacterController 제거 |
 | B-05 | 카메라 컨트롤러 | ✅ Done | 2026-06-03, 4ada27a — 탑다운 45° 오프셋 (0,12,-8) |
 | B-06 | Phase B 에이전트 자가 검증 | ⬜ Todo | 빌드 재생성 후 InGame→WASD 이동 확인 필요 |
 
@@ -55,11 +55,13 @@
 
 | # | 작업 | 상태 | 비고 |
 |---|------|------|------|
-| C-00 | **[기획 결정]** 데미지 모델: HP 사망 vs 스태미나 다운+처형 | ❓ Needs Decision | 이 결정 전 C-01 진행 불가 |
-| C-01 | CombatSystem / HealthSystem 신설 | ⛔ Blocked (C-00) | 서버 권위 단일 데미지 경로 |
-| C-02 | AssassinNPCAI.UpdateAttack 구현 연결 | ⛔ Blocked (C-01) | 현재 빈 메서드 |
-| C-03 | HandlePlayerDeath 호출 체인 연결 | ⛔ Blocked (C-01) | 현재 호출자 0건 |
-| C-04 | ThroneZone stub → 실제 구현 (VE-002) | ⬜ Todo | OpenFully() = Debug.Log만 |
+| C-00 | **[기획 결정]** 데미지 모델: HP 사망 vs 스태미나 다운+처형 | ✅ Done | 2026-06-04 — HP 사망 모델 확정 |
+| C-01 | HealthSystem 신설 | ✅ Done | 2026-06-04 — 서버 권위, TakeDamage/Heal, 14 tests |
+| C-02 | AssassinNPCAI.UpdateAttack 구현 연결 | ✅ Done | 2026-06-04 — 쿨다운 1.5s + HealthSystem |
+| C-03 | HandlePlayerDeath → LootManager 연결 | ✅ Done | 2026-06-04 — deathPos 캡처 + OnPlayerDied 호출 |
+| C-04 | ThroneZone.OpenFully() 구현 (VE-002) | ✅ Done | 2026-06-04 — IsFullyOpen NetworkVariable |
+| C-05 | 정식 매치 시작 흐름 (LobbyManager) | ⬜ Todo | 현재 DevNetworkHUD 버튼에만 의존 |
+| C-06 | HealthSystem NetworkVariable 전환 | ⬜ Todo (ADVISORY) | Host Migration 시 HP 상태 복구 필요 |
 | C-05 | 정식 매치 시작 흐름 (LobbyManager) | ⬜ Todo | 현재 DevNetworkHUD 버튼에만 의존 |
 
 ---
@@ -78,6 +80,8 @@
 | 2026-06-03 | DEBT-002: GameOverUI _screenShown 가드 + _lobbySceneName SerializeField | 0706af4 |
 | 2026-06-03 | UX-002: interaction-patterns.md (홀드/스킬체크/왕좌점령) | 0706af4 |
 | 2026-06-03 | Fix ROOT-001: DevNetworkHUD Start Game 버튼 추가 | 499d43b 이전 |
+| 2026-06-04 | PlayerController 물리 제거 + 월드축 직접 이동 + CharacterController 제거 | 최신 |
+| 2026-06-04 | C-00~C-04: HP 사망 모델 + HealthSystem + AssassinNPC/PrinceNPC 연결 + ThroneZone 개방 | 최신 |
 | 2026-06-03 | Fix ROOT-002: EditorBuildSettings _DevScene index 0 승격 | 499d43b 이전 |
 | 2026-06-03 | QA_PROTOCOL.md 수립 (Phase A/B/C 플레이어빌리티 게이트) | 499d43b |
 
