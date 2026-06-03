@@ -486,7 +486,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: BeTheKing.GameplaySystems::BeTheKing.GameplaySystems.DisguiseSystem
   ShowTopMostFoldoutHeaderGroup: 1
-  _jobMaterials: []
+  _jobMaterials:
+  - {fileID: 2100000, guid: f1571693e6914a6481c13b65ca568696, type: 2}
+  - {fileID: 2100000, guid: 817c913c1703419abbe3c33a5f7f8df4, type: 2}
+  - {fileID: 2100000, guid: 856f636c35db45588f643e3ecade124b, type: 2}
+  - {fileID: 2100000, guid: fca16c2f8bf24c11aa409369f02fdc21, type: 2}
 --- !u!114 &600215230
 MonoBehaviour:
   m_ObjectHideFlags: 0
