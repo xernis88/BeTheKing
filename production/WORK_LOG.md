@@ -40,12 +40,12 @@
 
 | # | 작업 | 상태 | 비고 |
 |---|------|------|------|
-| B-01 | PlayerObject.prefab 재구성 | ⬜ Todo | CharacterController + StaminaSystem + WeaponSystem 추가. RoyalGaugeUI는 자식으로 |
-| B-02 | NetworkTransform(Server Authority) → PlayerObject.prefab 추가 | ⬜ Todo | 멀티 이동 동기화 필수 |
-| B-03 | NetworkTransform(Server Authority) → NPC 3종 프리팹 추가 | ⬜ Todo | CivilianNpc / AssassinNpc / PrinceNpc |
-| B-04 | PlayerController NetworkBehaviour 신설 | ⬜ Todo | WASD 입력 → ServerRpc 이동. game-server-engineer 설계 필수 |
-| B-05 | 카메라 컨트롤러 — 로컬 플레이어 추적 | ⬜ Todo | 탑다운/3인칭 — 기획 확인 필요 |
-| B-06 | Phase B 에이전트 자가 검증 | ⬜ Todo | 빌드→InGame→WASD 이동→멀티 화면 확인 |
+| B-01 | PlayerObject.prefab 재구성 | ✅ Done | 2026-06-03, 4ada27a — CharacterController+NetworkTransform+StaminaSystem+WeaponSystem+MovementSystem |
+| B-02 | NetworkTransform → PlayerObject.prefab | ✅ Done | 2026-06-03, 4ada27a |
+| B-03 | NetworkTransform → NPC 3종 프리팹 | ✅ Done | 2026-06-03, 4ada27a — CivilianNpc/AssassinNpc/PrinceNpc |
+| B-04 | PlayerController 신설 | ✅ Done | 2026-06-03, 4ada27a — WASD+Shift+Q/E/R+F, ServerRpc, 중력, 카메라 상대 |
+| B-05 | 카메라 컨트롤러 | ✅ Done | 2026-06-03, 4ada27a — 탑다운 45° 오프셋 (0,12,-8) |
+| B-06 | Phase B 에이전트 자가 검증 | ⬜ Todo | 빌드 재생성 후 InGame→WASD 이동 확인 필요 |
 
 ---
 
