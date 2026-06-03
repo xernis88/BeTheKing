@@ -1,9 +1,8 @@
-// Implements: design/gdd/02-gameplay-systems.md — ThroneZone (stub)
-// Story: production/epics/epic-victory-endgame/VE-002 (미구현 — stub 처리)
+// Implements: design/gdd/04-victory-endgame.md — ThroneZone
+// Story: production/epics/epic-victory-endgame/VE-002
 //
-// NOTE: 이 파일은 PrinceNPCAI가 의존하는 ThroneZone의 stub이다.
-//       실제 구현은 epic-victory-endgame VE-002에서 교체된다.
-//       PrinceNPCAI.OnDeath() → _throneZone.OpenFully() 계약만 정의.
+// 왕자 NPC 처치 전: 왕좌 영역 게이트 상태 (PrinceNPCAI가 침입자 공격)
+// 왕자 NPC 처치 후: OpenFully() 호출 → IsFullyOpen = true → 게이트 해제
 
 using Unity.Netcode;
 using UnityEngine;
@@ -11,22 +10,27 @@ using UnityEngine;
 namespace BeTheKing.GameplaySystems
 {
     /// <summary>
-    /// 왕좌 영역을 나타낸다. 이 클래스는 stub이다.
+    /// 왕좌 영역의 개방 상태를 관리한다.
     /// <para>
-    ///   VE-002에서 실제 구현으로 교체된다.
-    ///   현재는 <see cref="OpenFully"/> 호출 시 로그를 남기는 것만 수행한다.
+    ///   왕자 NPC 처치 시 <see cref="PrinceNPCAI"/>가 <see cref="OpenFully"/>를 호출한다.
+    ///   <see cref="IsFullyOpen"/>이 true가 되면 클라이언트에서 시각 반응이 가능하다.
     /// </para>
     /// </summary>
     public class ThroneZone : NetworkBehaviour
     {
-        /// <summary>
-        /// 왕좌 영역을 완전 개방한다. 왕자 NPC 처치 시 PrinceNPCAI에서 호출된다.
-        /// VE-002 구현 전까지 서버 로그만 출력한다.
-        /// </summary>
+        /// <summary>왕자 NPC 처치 후 완전 개방 여부. 모든 클라이언트에서 읽기 가능.</summary>
+        public NetworkVariable<bool> IsFullyOpen = new NetworkVariable<bool>(
+            false,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server);
+
+        /// <summary>왕좌 영역을 완전 개방한다. 왕자 NPC 처치 시 PrinceNPCAI에서 호출된다.</summary>
         public virtual void OpenFully()
         {
             if (!IsServer) return;
-            Debug.Log("[ThroneZone] OpenFully 호출됨 — VE-002 구현 전 stub");
+            if (IsFullyOpen.Value) return;
+            IsFullyOpen.Value = true;
+            Debug.Log("[ThroneZone] 왕자 NPC 처치 — 왕좌 영역 완전 개방.");
         }
     }
 }

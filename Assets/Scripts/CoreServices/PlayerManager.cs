@@ -155,10 +155,17 @@ namespace BeTheKing.CoreServices
             if (!IsServer) return;
 
             var no = NetworkManager.Singleton.SpawnManager.GetPlayerNetworkObject(clientId);
+
+            // deathPos는 Despawn 전에 캡처 (Despawn 후 transform 접근 불가)
+            var deathPos = no != null ? no.transform.position : Vector3.zero;
+
             if (no != null)
                 no.Despawn(destroy: true);
             else
                 Debug.LogWarning($"[PlayerManager] HandlePlayerDeath: NetworkObject 없음 — clientId={clientId}");
+
+            // 장비 드롭 — 인벤토리 시스템 구현 전까지 빈 배열로 호출 (LootManager가 빈 배열 허용)
+            LootManager.Instance?.OnPlayerDied(clientId, deathPos, System.Array.Empty<LootManager.ItemData>());
 
             // _identityList에서 해당 엔트리 제거
             for (int i = 0; i < _identityList.Count; i++)
@@ -241,10 +248,10 @@ namespace BeTheKing.CoreServices
     {
         private static readonly Vector3[] ZoneCenters =
         {
-            new(62.5f,  0f, 62.5f),   // 북서
-            new(187.5f, 0f, 62.5f),   // 북동
-            new(62.5f,  0f, 187.5f),  // 남서
-            new(187.5f, 0f, 187.5f),  // 남동
+            new( 62.5f, 0f,  62.5f),   // 북서
+            new(187.5f, 0f,  62.5f),   // 북동
+            new( 62.5f, 0f, 187.5f),   // 남서
+            new(187.5f, 0f, 187.5f),   // 남동
         };
         internal const float ZoneHalfSize = 50f;
 

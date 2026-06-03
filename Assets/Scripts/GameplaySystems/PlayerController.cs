@@ -2,17 +2,12 @@
 //
 // 설계 결정 (사용자 확정):
 //   Q1 이동 전송: 변화 시에만 ServerRpc 전송 + 서버 캐시(_lastDir) 지속 적용.
-//                매 프레임 전송 대신 방향이 바뀔 때만 MoveServerRpc 호출.
-//   Q2 이동 기준: 카메라 상대 이동. Awake에서 Camera를 1회 캐싱하고
-//                카메라 forward/right 기준으로 입력을 월드 방향으로 변환.
-//   Q3 중력:      포함. 서버에서 _verticalVelocity를 누적해 CharacterController에 적용.
-//   Q4 홀드 연동: 다음 스토리로 분리. 이번엔 기본 이동/달리기/스킬키·상호작용키 감지만.
+//   Q2 이동 기준: 월드축 고정 (W=+Z, S=-Z, D=+X, A=-X). 물리/카메라 의존 없음.
+//   Q3 물리:      없음. transform.position 직접 이동 — NetworkTransform이 클라에 동기화.
+//   Q4 홀드 연동: 다음 스토리로 분리.
 //
-//   IsOwner && IsServer 패턴 금지 — 비Host 플레이어(IsOwner=true, IsServer=false)도
-//   이동해야 하므로 입력 경로(IsOwner)와 적용 경로(IsServer)를 분리한다.
-//
-//   입력 API: 프로젝트 MVP 컨벤션에 따라 레거시 UnityEngine.Input 사용
-//   (InventoryScreen.cs 등과 동일 — InputSystem 미전환).
+//   IsOwner && IsServer 패턴 금지 — 입력 경로(IsOwner)와 적용 경로(IsServer) 분리.
+//   입력 API: 레거시 UnityEngine.Input 사용 (InventoryScreen.cs 등과 동일).
 
 using Unity.Netcode;
 using UnityEngine;
@@ -21,16 +16,8 @@ namespace BeTheKing.GameplaySystems
 {
     /// <summary>
     /// 소유 클라이언트의 입력을 감지해 서버 권위 이동으로 변환하는 컨트롤러.
-    /// <para>
-    ///   - WASD: 카메라 상대 이동. 방향 변화 시에만 <c>MoveServerRpc</c>로 전송하고,
-    ///           서버는 마지막 방향(<c>_lastDir</c>)을 캐시해 매 프레임 적용한다.
-    ///   - Shift: 달리기. <c>SprintServerRpc</c>로 <see cref="MovementSystem"/> 토글.
-    ///   - Q / E / R: 스킬 키 감지 (TODO: 스킬 시스템 연결, 다음 스토리).
-    ///   - F: 상호작용 키 감지 (TODO: 프록시미티 + GeneralInteractionSystem 연결, 다음 스토리).
-    ///   - 중력: 서버에서 <c>_verticalVelocity</c>를 누적해 적용.
-    /// </para>
+    /// WASD → 월드축 이동. 방향 변화 시에만 MoveServerRpc 전송, 서버가 transform.position 직접 적용.
     /// </summary>
-    [RequireComponent(typeof(CharacterController))]
     public class PlayerController : NetworkBehaviour
     {
         // ── Inspector 참조 ──────────────────────────────────────────────────
@@ -45,44 +32,19 @@ namespace BeTheKing.GameplaySystems
         [Tooltip("기본 이동 속도(m/s).")]
         [SerializeField] private float _moveSpeed = 5f;
 
-        [Tooltip("중력 가속도(m/s^2). 음수.")]
-        [SerializeField] private float _gravity = -9.81f;
-
-        // ── 캐싱 ───────────────────────────────────────────────────────────
-
-        private CharacterController _charController;
-        private Camera _camera;                 // 소유 클라이언트 전용: 카메라 상대 이동 기준
-
         // ── 클라이언트 입력 상태 ────────────────────────────────────────────
 
-        private Vector3 _prevSentDir = Vector3.positiveInfinity; // 직전 전송 방향 — 변화 감지용
-        private bool _prevSprinting;                             // 직전 전송 달리기 상태
+        private Vector3 _prevSentDir = Vector3.positiveInfinity;
+        private bool _prevSprinting;
 
         // ── 서버 적용 상태 ─────────────────────────────────────────────────
 
-        private Vector3 _lastDir;            // 서버 캐시: 마지막 수신 수평 이동 방향(정규화)
-        private float _verticalVelocity;     // 서버: 누적 수직 속도(중력)
+        private Vector3 _lastDir; // 서버 캐시: 마지막 수신 수평 이동 방향
 
         // ── Unity / NGO Lifecycle ──────────────────────────────────────────
 
-        private void Awake()
-        {
-            // CharacterController는 모든 인스턴스에 필요(서버 적용·소유 클라 모두 동일 컴포넌트 참조).
-            _charController = GetComponent<CharacterController>();
-        }
-
         public override void OnNetworkSpawn()
         {
-            // 카메라 캐싱은 소유 클라이언트에서만. Camera.main을 Update에서 참조하지 않도록 1회 캐싱.
-            if (IsOwner)
-            {
-                _camera = Camera.main;
-                if (_camera == null)
-                    Debug.LogWarning("[PlayerController] Camera.main을 찾지 못했습니다. 이동 방향이 월드 기준으로 처리됩니다.");
-            }
-
-            // 소유하지 않은 인스턴스는 입력 Update가 불필요.
-            // 서버는 적용 Update가 필요하므로 컴포넌트를 비활성화하지 않는다.
             enabled = IsOwner || IsServer;
         }
 
@@ -119,43 +81,18 @@ namespace BeTheKing.GameplaySystems
         {
             float h = Input.GetAxisRaw("Horizontal");
             float v = Input.GetAxisRaw("Vertical");
-            Vector3 input = new Vector3(h, 0f, v);
+            // 월드축 고정: W=+Z(북), S=-Z(남), D=+X(동), A=-X(서)
+            Vector3 worldDir = new Vector3(h, 0f, v);
+            if (worldDir.sqrMagnitude > 1f) worldDir.Normalize();
 
-            Vector3 worldDir;
-            if (input.sqrMagnitude < 0.0001f)
-            {
-                worldDir = Vector3.zero;
-            }
-            else
-            {
-                worldDir = CameraRelative(input.normalized);
-            }
-
-            // 변화 시에만 전송 — 서버는 마지막 방향을 캐시해 지속 적용한다.
             if (!Approximately(worldDir, _prevSentDir))
             {
                 _prevSentDir = worldDir;
-                MoveServerRpc(worldDir);
+                if (IsHost)
+                    _lastDir = worldDir; // Host: RPC 없이 즉시 적용
+                else
+                    MoveServerRpc(worldDir);
             }
-        }
-
-        /// <summary>입력 벡터를 카메라 forward/right(수평 평면 투영) 기준 월드 방향으로 변환한다.</summary>
-        private Vector3 CameraRelative(Vector3 input)
-        {
-            if (_camera == null)
-                return input; // 카메라 없으면 월드 기준 fallback.
-
-            Transform cam = _camera.transform;
-
-            Vector3 forward = cam.forward;
-            Vector3 right = cam.right;
-            forward.y = 0f;
-            right.y = 0f;
-            forward.Normalize();
-            right.Normalize();
-
-            Vector3 dir = forward * input.z + right * input.x;
-            return dir.sqrMagnitude > 1f ? dir.normalized : dir;
         }
 
         /// <summary>Shift 키 상태에 따라 달리기를 토글한다. 상태 변화 시에만 전송.</summary>
@@ -194,20 +131,12 @@ namespace BeTheKing.GameplaySystems
         /// </summary>
         private void ApplyServerMovement()
         {
-            float dt = Time.deltaTime;
-
-            // 중력 누적. 접지 시 작은 음수로 고정해 경사·계단에서 붙어 있도록 한다.
-            if (_charController.isGrounded && _verticalVelocity < 0f)
-                _verticalVelocity = -2f;
-            else
-                _verticalVelocity += _gravity * dt;
-
+            if (_lastDir.sqrMagnitude < 0.0001f) return;
             float speed = (_movement != null && _movement.IsSprinting) ? _moveSpeed * SprintMultiplier : _moveSpeed;
-
-            Vector3 horizontal = _lastDir * speed;
-            Vector3 motion = horizontal + Vector3.up * _verticalVelocity;
-
-            _charController.Move(motion * dt);
+            // 물리 없는 직접 좌표 이동 — NetworkTransform이 클라에 동기화
+            Vector3 next = transform.position + _lastDir * speed * Time.deltaTime;
+            next.y = transform.position.y; // Y 고정 (플랫 맵)
+            transform.position = next;
         }
 
         // 달리기 속도 배수. 밸런스 시 확정 — MovementSystem이 속도 자체는 관리하지 않으므로 여기서 적용.

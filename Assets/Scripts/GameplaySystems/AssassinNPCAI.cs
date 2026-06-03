@@ -41,10 +41,11 @@ namespace BeTheKing.GameplaySystems
         [Tooltip("이동 속도(m/s). 기본 3.5m/s.")]
         [SerializeField] private float _moveSpeed = 3.5f;
 
-        [Tooltip("기본 공격 데미지. 기본 15. CombatSystem 연동 시 교체.")]
-#pragma warning disable CS0414
+        [Tooltip("기본 공격 데미지. 기본 15.")]
         [SerializeField] private float _attackDamage = 15f;
-#pragma warning restore CS0414
+
+        [Tooltip("공격 쿨다운(초). 기본 1.5s.")]
+        [SerializeField] private float _attackCooldown = 1.5f;
 
         [Tooltip("최대 체력. 기본 100.")]
         [SerializeField] private float _maxHp = 100f;
@@ -62,6 +63,9 @@ namespace BeTheKing.GameplaySystems
 
         /// <summary>현재 체력. 서버 전용.</summary>
         private float _currentHp;
+
+        /// <summary>마지막 공격 시각(Time.time). 서버 전용.</summary>
+        private float _lastAttackTime = float.NegativeInfinity;
 
         // ── 컴포넌트 참조 ─────────────────────────────────────────────────────
 
@@ -226,10 +230,15 @@ namespace BeTheKing.GameplaySystems
                 return;
             }
 
-            // TODO: CombatSystem 연동 시 아래 직접 호출 교체.
-            // 현재는 스태미나 직접 차감 (PrinceNPCAI 패턴 참조).
-            // var stamina = targetTransform.GetComponent<StaminaSystem>();
-            // if (stamina != null) stamina.TryConsume(_attackDamage);
+            if (Time.time - _lastAttackTime < _attackCooldown) return;
+            _lastAttackTime = Time.time;
+
+            if (NetworkManager.Singleton != null &&
+                NetworkManager.Singleton.ConnectedClients.TryGetValue(_targetClientId, out var client) &&
+                client.PlayerObject != null)
+            {
+                client.PlayerObject.GetComponent<HealthSystem>()?.TakeDamage(_attackDamage);
+            }
         }
 
         /// <summary>

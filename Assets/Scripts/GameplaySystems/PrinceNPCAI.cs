@@ -201,13 +201,8 @@ namespace BeTheKing.GameplaySystems
         /// <summary>대상에게 공격 데미지를 적용한다.</summary>
         private void AttackTarget(Transform target)
         {
-            // 대상 NetworkObject에서 피해 처리 컴포넌트를 찾아 호출.
-            // CombatSystem 인터페이스 확정 전 직접 호출 — 추후 CombatSystem 연동 시 교체.
-            var stamina = target.GetComponent<StaminaSystem>();
-            if (stamina != null)
-            {
-                stamina.TryConsume(_attackDamage);
-            }
+            // GetComponentInParent: 콜라이더가 자식 오브젝트에 있을 때도 루트의 HealthSystem을 탐색
+            target.GetComponentInParent<HealthSystem>()?.TakeDamage(_attackDamage);
         }
     }
 }
