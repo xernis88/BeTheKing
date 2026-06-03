@@ -165,7 +165,7 @@ namespace BeTheKing.CoreServices
                 Debug.LogWarning($"[PlayerManager] HandlePlayerDeath: NetworkObject 없음 — clientId={clientId}");
 
             // 장비 드롭 — 인벤토리 시스템 구현 전까지 빈 배열로 호출 (LootManager가 빈 배열 허용)
-            LootManager.Instance?.OnPlayerDied(clientId, deathPos, System.Array.Empty<LootManager.ItemData>());
+            LootManager.Instance?.OnPlayerDied(clientId, deathPos, System.Array.Empty<ItemData>());
 
             // _identityList에서 해당 엔트리 제거
             for (int i = 0; i < _identityList.Count; i++)
