@@ -23,6 +23,29 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 |------|------|
 | [주요 버그 아카이브](docs/주요-버그.md) | 애먹었던 버그 원인·해결책 기록 — 버그 수정 전 유사 사례 먼저 확인 |
 
+## ⚠️ QA 운영 프로토콜 (필수 준수)
+
+> **전체 규칙**: [production/qa/QA_PROTOCOL.md](production/qa/QA_PROTOCOL.md)
+
+### 핵심 규칙 — 모든 QA 에이전트 적용
+
+**`/qa-plan`, `/story-done`, `/team-qa`, 플레이테스트 계획 작성 전 반드시:**
+
+1. **현재 플레이어빌리티 단계 확인** (`QA_PROTOCOL.md`의 Phase A/B/C)
+2. **Phase A (플레이어 이동 불가)** → 사용자에게 인게임 체크리스트/플레이테스트 계획 전달 금지
+   - 허용: 자동화 테스트, 코드 리뷰, 스폰 확인, 서버 로직 검증
+   - 금지: 이동·전투·점령이 필요한 항목이 포함된 계획서
+3. **Phase B 진입 조건** (에이전트가 직접 확인 후 보고):
+   - 빌드 기동 → InGame 진입 성공
+   - WASD로 캐릭터 움직임 확인
+   - 멀티 인스턴스에서 상대방 이동이 화면에 보임
+4. **사용자 플레이테스트 요청**은 Phase B 확인 후, 특정 마일스톤에서만
+
+**"오브젝트가 스폰됐다 ≠ 게임이 플레이된다. 테스트 통과 ≠ 플레이어빌리티."**
+
+### 현재 단계: Phase A (2026-06-03)
+PlayerController 미구현. 플레이어 이동 불가. 사용자 플레이테스트 계획 전달 금지.
+
 ## Technology Stack
 
 - **Engine**: Unity 6+
