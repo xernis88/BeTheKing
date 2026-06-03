@@ -215,13 +215,19 @@ namespace BeTheKing.GameplaySystems
 
         // ── RPC (NGO 2.11.2) ───────────────────────────────────────────────
 
+        public override void OnNetworkDespawn()
+        {
+            // 소유 클라 비정상 종료 시 서버 인스턴스 유령 이동 방지
+            _lastDir = Vector3.zero;
+        }
+
         /// <summary>소유 클라이언트가 이동 방향이 바뀔 때 호출. 서버는 방향을 캐시해 지속 적용한다.</summary>
         [Rpc(SendTo.Server)]
         private void MoveServerRpc(Vector3 direction)
         {
-            // 수직 성분 제거 — 중력은 서버가 독립 관리.
             direction.y = 0f;
-            _lastDir = direction;
+            // 서버 권위: 클라이언트 보고 크기를 신뢰하지 않고 단위 벡터로 클램프
+            _lastDir = direction.sqrMagnitude > 1f ? direction.normalized : direction;
         }
 
         /// <summary>소유 클라이언트가 Shift 상태가 바뀔 때 호출. 서버에서 MovementSystem을 토글한다.</summary>

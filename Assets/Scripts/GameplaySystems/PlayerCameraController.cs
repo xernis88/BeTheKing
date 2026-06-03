@@ -42,6 +42,7 @@ namespace BeTheKing.GameplaySystems
             }
 
             _cameraTransform = cam.transform;
+            enabled = true;
             // 카메라를 즉시 목표 위치로 스냅 (초기 점프 방지)
             _cameraTransform.position = transform.position + _offset;
             _cameraTransform.LookAt(transform.position + _lookAtOffset);
@@ -54,6 +55,11 @@ namespace BeTheKing.GameplaySystems
             Vector3 target = transform.position + _offset;
             _cameraTransform.position = Vector3.Lerp(_cameraTransform.position, target, _smoothSpeed);
             _cameraTransform.LookAt(transform.position + _lookAtOffset);
+        }
+
+        public override void OnNetworkDespawn()
+        {
+            enabled = false;
         }
     }
 }

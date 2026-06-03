@@ -339,6 +339,7 @@ GameObject:
   - component: {fileID: 1208520570762129345}
   - component: {fileID: 9145949569019616035}
   - component: {fileID: 4631324747836718712}
+  - component: {fileID: 4398762651388975565}
   m_Layer: 0
   m_Name: PlayerObject
   m_TagString: Untagged
@@ -583,8 +584,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: BeTheKing.GameplaySystems::BeTheKing.GameplaySystems.MovementSystem
   ShowTopMostFoldoutHeaderGroup: 1
-  _stamina: {fileID: 0}
-  _footprint: {fileID: 0}
+  _stamina: {fileID: 2304902186753059875}
+  _footprint: {fileID: 4398762651388975565}
   _sprintCostPerSec: 20
   _spawnInterval: 0.5
 --- !u!114 &9145949569019616035
@@ -619,6 +620,21 @@ MonoBehaviour:
   _offset: {x: 0, y: 12, z: -8}
   _lookAtOffset: {x: 0, y: 1, z: 0}
   _smoothSpeed: 0.15
+--- !u!114 &4398762651388975565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3671522305522736176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 357ec463181c5af458cf8a29cfd79c04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BeTheKing.GameplaySystems::BeTheKing.GameplaySystems.FootprintSystem
+  ShowTopMostFoldoutHeaderGroup: 1
+  _footprintPrefab: {fileID: 0}
+  _lifetime: 30
 --- !u!1 &5376891853165470788
 GameObject:
   m_ObjectHideFlags: 0

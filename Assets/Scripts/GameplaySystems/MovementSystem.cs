@@ -86,11 +86,12 @@ namespace BeTheKing.GameplaySystems
         {
             if (!_stamina.TryConsume(_sprintCostPerSec * deltaTime))
             {
+                _isSprinting = false; // 서버 상태도 함께 리셋 (클라이언트와 desync 방지)
                 StopSprintClientRpc();
                 return;
             }
 
-            if (Time.time >= _nextSpawnTime)
+            if (Time.time >= _nextSpawnTime && _footprint != null)
             {
                 _nextSpawnTime = Time.time + _spawnInterval;
                 _footprint.SpawnFootprintServerRpc(pos);
