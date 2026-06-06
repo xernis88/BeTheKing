@@ -61,7 +61,7 @@
 | C-03 | HandlePlayerDeath → LootManager 연결 | ✅ Done | 2026-06-04 — deathPos 캡처 + OnPlayerDied 호출 |
 | C-04 | ThroneZone.OpenFully() 구현 (VE-002) | ✅ Done | 2026-06-04 — IsFullyOpen NetworkVariable |
 | C-05 | 정식 매치 시작 흐름 (LobbyManager) | ⬜ Todo | 현재 DevNetworkHUD 버튼에만 의존 |
-| C-06 | HealthSystem NetworkVariable 전환 | ⬜ Todo (ADVISORY) | Host Migration 시 HP 상태 복구 필요 |
+| C-06 | HealthSystem NetworkVariable 전환 | ✅ Done | 2026-06-06 — _currentHp/_isDead → NetworkVariable (Everyone/Server) |
 | C-05 | 정식 매치 시작 흐름 (LobbyManager) | ⬜ Todo | 현재 DevNetworkHUD 버튼에만 의존 |
 
 ---

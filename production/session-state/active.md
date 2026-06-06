@@ -2,8 +2,8 @@
 
 <!-- STATUS -->
 Epic: Phase C
-Feature: HP 사망 모델 완성
-Task: B-06 검증 → PLAY-003 플레이테스트
+Feature: C-06 NetworkVariable 전환 완료
+Task: B-06 런타임 검증 (사용자) → PLAY-003 플레이테스트 (사용자)
 <!-- /STATUS -->
 
 ## 현재 포커스 (2026-06-04 세션 종료)
@@ -45,7 +45,7 @@ Task: B-06 검증 → PLAY-003 플레이테스트
 
 | ID | 내용 | 우선순위 |
 |----|------|---------|
-| C-06 | HealthSystem HP/isDead → NetworkVariable (Host Migration 대응) | ADVISORY |
+| C-06 | HealthSystem HP/isDead → NetworkVariable (Host Migration 대응) | ✅ Done (2026-06-06) |
 | C-05 | LobbyManager 정식 매치 시작 흐름 | Todo |
 | 구 RPC 22건 | WeaponSystem/MovementSystem 등 | Low |
 

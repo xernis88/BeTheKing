@@ -1,10 +1,12 @@
 // ============================================================
 // HealthSystem — Unit Tests
 // Story: C-01 HP 사망 모델 (사용자 확정 2026-06-03)
+//        C-06 NetworkVariable 전환 (Host Migration 대응)
 // GDD: design/GAME_RULE.md §6 전투 시스템
 //
 // 자동화 범위: TakeDamage 감소, HP 0 사망 트리거, 중복 사망 방지, Heal 회복/상한선
-// 플레이테스트 범위: PlayerManager.HandlePlayerDeath 실제 Despawn (NGO 의존)
+//   (TestableHealthSystem이 순수 로직만 검증 — NetworkVariable 의존성 분리)
+// 플레이테스트 범위: PlayerManager.HandlePlayerDeath 실제 Despawn, Host Migration 후 HP 보존 (NGO 의존)
 // ============================================================
 
 using NUnit.Framework;
