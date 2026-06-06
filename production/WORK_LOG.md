@@ -45,7 +45,7 @@
 | B-03 | NetworkTransform → NPC 3종 프리팹 | ✅ Done | 2026-06-03, 4ada27a — CivilianNpc/AssassinNpc/PrinceNpc |
 | B-04 | PlayerController 신설 | ✅ Done | 2026-06-04 재수정 — 물리/중력 제거, 월드축 직접 이동, CharacterController 제거 |
 | B-05 | 카메라 컨트롤러 | ✅ Done | 2026-06-03, 4ada27a — 탑다운 45° 오프셋 (0,12,-8) |
-| B-06 | Phase B 에이전트 자가 검증 | ⬜ Todo | 빌드 재생성 후 InGame→WASD 이동 확인 필요 |
+| B-06 | Phase B 에이전트 자가 검증 | 🔄 코드 검증 완료 | 코드 리뷰 PASS (2026-06-06) — Unity 런타임 확인 대기 (사용자) |
 
 ---
 

@@ -6,13 +6,20 @@ Feature: C-06 NetworkVariable 전환 완료
 Task: B-06 런타임 검증 (사용자) → PLAY-003 플레이테스트 (사용자)
 <!-- /STATUS -->
 
-## 현재 포커스 (2026-06-04 세션 종료)
+## 현재 포커스 (2026-06-06 세션)
 
-**다음 작업 우선순위 (내일)**
+**완료**
+- C-06: HealthSystem NetworkVariable 전환 ✅
+- CS-004: WorldDropItem.Item 이미 NetworkVariable ✅ (기구현)
+- Sprint-002/003 스토리 전원 Complete ✅
 
-1. **B-06** — 빌드 재생성 후 InGame 진입 + WASD 이동 + 피격 사망 동작 확인
-2. **PLAY-003** — 신원 은폐 2인 멀티플레이 실측 세션 (에디터+빌드)
-3. **C-06 (ADVISORY)** — HealthSystem `_currentHp`/`_isDead` NetworkVariable 전환 (Host Migration 대응)
+**사용자 액션 대기 (Unity 런타임)**
+1. **B-06** — `_DevScene` → Host Start → Start Game → WASD 이동 + 피격 사망 확인
+2. **PLAY-003** — 가이드: `production/qa/playtest-guide-PLAY-003.md`
+
+**다음 단계 (런타임 확인 완료 후)**
+- Sprint-002 Producer 서명
+- Sprint-002 Retrospective + Sprint-003 공식 오픈
 
 ---
 
