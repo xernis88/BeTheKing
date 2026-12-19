@@ -7,7 +7,7 @@
     <failure>
       <message><![CDATA[One or more child tests had errors]]></message>
     </failure>
-    <test-suite type="Assembly" id="1118" name="BeTheKing.Tests.Integration.dll" fullname="D:/AI/Claude/Game/BeTheKing/Library/ScriptAssemblies/BeTheKing.Tests.Integration.dll" runstate="Runnable" testcasecount="87" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.198888" total="87" passed="87" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1118" name="BeTheKing.Tests.Integration.dll" fullname="A:/AI/Claude/Game/BeTheKing/Library/ScriptAssemblies/BeTheKing.Tests.Integration.dll" runstate="Runnable" testcasecount="87" result="Passed" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.198888" total="87" passed="87" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
         <property name="_PID" value="43968" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
@@ -693,7 +693,7 @@
         </test-suite>
       </test-suite>
     </test-suite>
-    <test-suite type="Assembly" id="1239" name="BeTheKing.Tests.Unit.dll" fullname="D:/AI/Claude/Game/BeTheKing/Library/ScriptAssemblies/BeTheKing.Tests.Unit.dll" runstate="Runnable" testcasecount="78" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.094465" total="78" passed="77" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1239" name="BeTheKing.Tests.Unit.dll" fullname="A:/AI/Claude/Game/BeTheKing/Library/ScriptAssemblies/BeTheKing.Tests.Unit.dll" runstate="Runnable" testcasecount="78" result="Failed" site="Child" start-time="2026-05-25 11:08:28Z" end-time="2026-05-25 11:08:28Z" duration="0.094465" total="78" passed="77" failed="1" inconclusive="0" skipped="0" asserts="0">
       <properties>
         <property name="_PID" value="43968" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
@@ -871,7 +871,7 @@
                     <message><![CDATA[  Expected: 30.0d +/- 0.0010000000474974513d
   But was:  31.0d
 ]]></message>
-                    <stack-trace><![CDATA[at BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests.test_collapsedState_selfRecovery_afterTimeElapsed_exitsCollapsed () [0x00041] in D:\AI\Claude\Game\BeTheKing\Assets\Tests\Unit\Gameplay\collapsed_state_test.cs:212
+                    <stack-trace><![CDATA[at BeTheKing.Tests.Unit.Gameplay.CollapsedStateSelfRecoveryTests.test_collapsedState_selfRecovery_afterTimeElapsed_exitsCollapsed () [0x00041] in A:\AI\Claude\Game\BeTheKing\Assets\Tests\Unit\Gameplay\collapsed_state_test.cs:212
 ]]></stack-trace>
                   </failure>
                 </test-case>

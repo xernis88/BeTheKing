@@ -60556,3 +60556,4747 @@ production/session-logs/agent-audit.log
 production/session-logs/session-log.md
 ---
 
+## Archived Session State: 20260601_021439
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: NPC 프리팹 + 위장 시스템
+Task: POLISH-001 (NPC 프리팹 3종) — 다음 세션 시작 지점
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-01 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: Unity URP 패키지 캐시 버그 수정 완료. 게임 개발 작업 재개 가능 상태.
+
+---
+
+## 다음 세션 시작 순서
+
+### Step 1 — 즉시 시작 가능: POLISH-001
+```
+/dev-story production/sprints/sprint-007.md#POLISH-001
+```
+**작업 내용:**
+- Capsule 프리팹 3종 생성: CivilianNPC, AssassinNPC, PrinceNPC
+- 직업별 색상 머티리얼 3~4종
+- NPCManager Inspector에 `_civilianPrefab` / `_assassinPrefab` / `_princePrefab` 연결
+- Play Mode에서 NPC 스폰 확인 (NpcPlacementConfig CivilianPerZone=1, ≤5 NPC)
+
+**관련 파일:**
+- `BeTheKing/Assets/Scripts/CoreServices/NPCManager.cs`
+- `BeTheKing/Assets/Scripts/GameplaySystems/CivilianNPCAI.cs`
+- `design/NPC.md` — NPC FSM 설계 기준
+- `production/epics/epic-gameplay-systems/story-007-assassin-npc-ai.md`
+
+### Step 2 — POLISH-001 완료 후: POLISH-002
+```
+/dev-story production/sprints/sprint-007.md#POLISH-002
+```
+DisguiseSystem MVP: 플레이어 직업 ID → CivilianNpc 색상 매칭
+
+### Step 3 — 병렬 가능 (사용자 직접): PROF-001
+Unity Profiler 베이스라인 캡처 (POLISH-001 완료 후)
+- Host 모드 + MVP config (≤5 NPC)
+- `production/qa/profiler-baseline-sprint7.md` 생성
+
+### Step 4 — Should Have (시간 여유 시)
+- `ART-001`: `/art-bible` → `design/art/art-bible.md`
+- `UX-001`: `/ux-design hud` → `design/ux/hud.md`
+
+---
+
+## 오늘 세션 완료 내역 (2026-06-01)
+
+### URP 캐시 버그 수정
+- **증상**: Unity 캐시 삭제 후 4개 컴파일 오류 (`CS0234` `CS0246` — URP 타입 없음)
+- **근본 원인**: `add_package`로 URP registry 버전이 잘못 설치됨. 이 프로젝트 URP는 `source: "builtin"` (Unity 설치 내장)인데, registry 버전의 asmdef 의존성 GUID 2개가 built-in 생태계에 없어서 컴파일 파이프라인 전체에서 URP Runtime이 제외됨.
+- **해결**: registry 버전 PackageCache 삭제 → built-in URP 강제 재임포트 (`ImportAsset` + `ImportRecursive | ForceUpdate`)
+- **상세**: `docs/주요-버그.md` BUG-001 참조
+
+### 버그 아카이브 생성
+- `docs/주요-버그.md` — 주요 버그 아카이브 신규 생성 (BUG-001 수록)
+- `CLAUDE.md` — 버그 아카이브 링크 추가
+
+---
+
+## Sprint 7 현황 (2026-06-01 기준)
+
+| Task | 상태 | 비고 |
+|------|------|------|
+| POLISH-001 | ⬜ 미시작 | 다음 세션 1순위 |
+| POLISH-002 | ⬜ 미시작 | POLISH-001 후 |
+| PROF-001 | ⬜ 미시작 | 사용자 직접, POLISH-001 후 병렬 |
+| PLAY-002 | ⬜ 미시작 | 사용자 직접 |
+| GATE-002 | ⬜ 미시작 | PROF-001, PLAY-002 후 |
+| ART-001 | ⬜ 미시작 | Should |
+| UX-001 | ⬜ 미시작 | Should |
+| PLAY-003 | ⬜ 미시작 | Should |
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full" (디렉터 패널 자동 실행)
+- `production/stage.txt` = "Polish" (2026-05-31 게이트 통과)
+- Unity 버전: 6000.4.9f1 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지. built-in이므로 수동 설치 불가.
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect 탑재)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt-register.md에 기록된 주요 부채:
+  - VE-002/003 ClientRpc 이벤트 패턴
+  - _alivePlayers 휘발 이슈
+  - RoyalGaugeSystem RPC throttle (DEBT-001)
+  - GameOverUI 가드 (DEBT-002)
+---
+
+## Session End: 20260601_021439
+### Commits
+52205e2 [개발] chore: 스튜디오 관리 파일 BeTheKing 단일 repo로 통합
+d292a4b [개발] fix: DisguiseSystem 중복 제거 + 직업별 머티리얼 4종 Inspector 확정
+962bea5 [개발] feat: POLISH-002 보완 — CivilianNpc NetworkBehaviour + DisguiseSystem 씬 설정
+7b29041 [개발] feat: 인벤토리 화면 UI + 서버 권위 장착 컴포넌트 + POLISH-001 직업별 머티리얼
+### Uncommitted Changes
+Assets/Editor/DevSceneBuilder.cs
+Assets/Materials/NPC/Job_0_Knight_Mat.mat
+Assets/Scripts/GameplaySystems/AssassinNPCAI.cs
+Assets/Scripts/GameplaySystems/FootprintSystem.cs
+Assets/Scripts/GameplaySystems/JobInteractionSystem.cs
+Assets/Scripts/GameplaySystems/RoyalGaugeUI.cs
+Assets/Scripts/GameplaySystems/TheftSystem.cs
+Assets/Scripts/GameplaySystems/TraitTreeSystem.cs
+Assets/Scripts/Networking/InventoryEquipComponent.cs
+Packages/manifest.json
+Packages/packages-lock.json
+ProjectSettings/ProjectVersion.txt
+---
+
+## Archived Session State: 20260601_021520
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: NPC 프리팹 + 위장 시스템
+Task: POLISH-001 (NPC 프리팹 3종) — 다음 세션 시작 지점
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-01 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: Unity URP 패키지 캐시 버그 수정 완료. 게임 개발 작업 재개 가능 상태.
+
+---
+
+## 다음 세션 시작 순서
+
+### Step 1 — 즉시 시작 가능: POLISH-001
+```
+/dev-story production/sprints/sprint-007.md#POLISH-001
+```
+**작업 내용:**
+- Capsule 프리팹 3종 생성: CivilianNPC, AssassinNPC, PrinceNPC
+- 직업별 색상 머티리얼 3~4종
+- NPCManager Inspector에 `_civilianPrefab` / `_assassinPrefab` / `_princePrefab` 연결
+- Play Mode에서 NPC 스폰 확인 (NpcPlacementConfig CivilianPerZone=1, ≤5 NPC)
+
+**관련 파일:**
+- `BeTheKing/Assets/Scripts/CoreServices/NPCManager.cs`
+- `BeTheKing/Assets/Scripts/GameplaySystems/CivilianNPCAI.cs`
+- `design/NPC.md` — NPC FSM 설계 기준
+- `production/epics/epic-gameplay-systems/story-007-assassin-npc-ai.md`
+
+### Step 2 — POLISH-001 완료 후: POLISH-002
+```
+/dev-story production/sprints/sprint-007.md#POLISH-002
+```
+DisguiseSystem MVP: 플레이어 직업 ID → CivilianNpc 색상 매칭
+
+### Step 3 — 병렬 가능 (사용자 직접): PROF-001
+Unity Profiler 베이스라인 캡처 (POLISH-001 완료 후)
+- Host 모드 + MVP config (≤5 NPC)
+- `production/qa/profiler-baseline-sprint7.md` 생성
+
+### Step 4 — Should Have (시간 여유 시)
+- `ART-001`: `/art-bible` → `design/art/art-bible.md`
+- `UX-001`: `/ux-design hud` → `design/ux/hud.md`
+
+---
+
+## 오늘 세션 완료 내역 (2026-06-01)
+
+### URP 캐시 버그 수정
+- **증상**: Unity 캐시 삭제 후 4개 컴파일 오류 (`CS0234` `CS0246` — URP 타입 없음)
+- **근본 원인**: `add_package`로 URP registry 버전이 잘못 설치됨. 이 프로젝트 URP는 `source: "builtin"` (Unity 설치 내장)인데, registry 버전의 asmdef 의존성 GUID 2개가 built-in 생태계에 없어서 컴파일 파이프라인 전체에서 URP Runtime이 제외됨.
+- **해결**: registry 버전 PackageCache 삭제 → built-in URP 강제 재임포트 (`ImportAsset` + `ImportRecursive | ForceUpdate`)
+- **상세**: `docs/주요-버그.md` BUG-001 참조
+
+### 버그 아카이브 생성
+- `docs/주요-버그.md` — 주요 버그 아카이브 신규 생성 (BUG-001 수록)
+- `CLAUDE.md` — 버그 아카이브 링크 추가
+
+---
+
+## Sprint 7 현황 (2026-06-01 기준)
+
+| Task | 상태 | 비고 |
+|------|------|------|
+| POLISH-001 | ⬜ 미시작 | 다음 세션 1순위 |
+| POLISH-002 | ⬜ 미시작 | POLISH-001 후 |
+| PROF-001 | ⬜ 미시작 | 사용자 직접, POLISH-001 후 병렬 |
+| PLAY-002 | ⬜ 미시작 | 사용자 직접 |
+| GATE-002 | ⬜ 미시작 | PROF-001, PLAY-002 후 |
+| ART-001 | ⬜ 미시작 | Should |
+| UX-001 | ⬜ 미시작 | Should |
+| PLAY-003 | ⬜ 미시작 | Should |
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full" (디렉터 패널 자동 실행)
+- `production/stage.txt` = "Polish" (2026-05-31 게이트 통과)
+- Unity 버전: 6000.4.9f1 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지. built-in이므로 수동 설치 불가.
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect 탑재)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt-register.md에 기록된 주요 부채:
+  - VE-002/003 ClientRpc 이벤트 패턴
+  - _alivePlayers 휘발 이슈
+  - RoyalGaugeSystem RPC throttle (DEBT-001)
+  - GameOverUI 가드 (DEBT-002)
+---
+
+## Session End: 20260601_021520
+### Commits
+52205e2 [개발] chore: 스튜디오 관리 파일 BeTheKing 단일 repo로 통합
+d292a4b [개발] fix: DisguiseSystem 중복 제거 + 직업별 머티리얼 4종 Inspector 확정
+962bea5 [개발] feat: POLISH-002 보완 — CivilianNpc NetworkBehaviour + DisguiseSystem 씬 설정
+7b29041 [개발] feat: 인벤토리 화면 UI + 서버 권위 장착 컴포넌트 + POLISH-001 직업별 머티리얼
+### Uncommitted Changes
+Assets/Editor/DevSceneBuilder.cs
+Assets/Materials/NPC/Job_0_Knight_Mat.mat
+Assets/Scripts/GameplaySystems/AssassinNPCAI.cs
+Assets/Scripts/GameplaySystems/FootprintSystem.cs
+Assets/Scripts/GameplaySystems/JobInteractionSystem.cs
+Assets/Scripts/GameplaySystems/RoyalGaugeUI.cs
+Assets/Scripts/GameplaySystems/TheftSystem.cs
+Assets/Scripts/GameplaySystems/TraitTreeSystem.cs
+Assets/Scripts/Networking/InventoryEquipComponent.cs
+Packages/manifest.json
+Packages/packages-lock.json
+ProjectSettings/ProjectVersion.txt
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260601_021533
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: NPC 프리팹 + 위장 시스템
+Task: POLISH-001 (NPC 프리팹 3종) — 다음 세션 시작 지점
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-01 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: Unity URP 패키지 캐시 버그 수정 완료. 게임 개발 작업 재개 가능 상태.
+
+---
+
+## 다음 세션 시작 순서
+
+### Step 1 — 즉시 시작 가능: POLISH-001
+```
+/dev-story production/sprints/sprint-007.md#POLISH-001
+```
+**작업 내용:**
+- Capsule 프리팹 3종 생성: CivilianNPC, AssassinNPC, PrinceNPC
+- 직업별 색상 머티리얼 3~4종
+- NPCManager Inspector에 `_civilianPrefab` / `_assassinPrefab` / `_princePrefab` 연결
+- Play Mode에서 NPC 스폰 확인 (NpcPlacementConfig CivilianPerZone=1, ≤5 NPC)
+
+**관련 파일:**
+- `BeTheKing/Assets/Scripts/CoreServices/NPCManager.cs`
+- `BeTheKing/Assets/Scripts/GameplaySystems/CivilianNPCAI.cs`
+- `design/NPC.md` — NPC FSM 설계 기준
+- `production/epics/epic-gameplay-systems/story-007-assassin-npc-ai.md`
+
+### Step 2 — POLISH-001 완료 후: POLISH-002
+```
+/dev-story production/sprints/sprint-007.md#POLISH-002
+```
+DisguiseSystem MVP: 플레이어 직업 ID → CivilianNpc 색상 매칭
+
+### Step 3 — 병렬 가능 (사용자 직접): PROF-001
+Unity Profiler 베이스라인 캡처 (POLISH-001 완료 후)
+- Host 모드 + MVP config (≤5 NPC)
+- `production/qa/profiler-baseline-sprint7.md` 생성
+
+### Step 4 — Should Have (시간 여유 시)
+- `ART-001`: `/art-bible` → `design/art/art-bible.md`
+- `UX-001`: `/ux-design hud` → `design/ux/hud.md`
+
+---
+
+## 오늘 세션 완료 내역 (2026-06-01)
+
+### URP 캐시 버그 수정
+- **증상**: Unity 캐시 삭제 후 4개 컴파일 오류 (`CS0234` `CS0246` — URP 타입 없음)
+- **근본 원인**: `add_package`로 URP registry 버전이 잘못 설치됨. 이 프로젝트 URP는 `source: "builtin"` (Unity 설치 내장)인데, registry 버전의 asmdef 의존성 GUID 2개가 built-in 생태계에 없어서 컴파일 파이프라인 전체에서 URP Runtime이 제외됨.
+- **해결**: registry 버전 PackageCache 삭제 → built-in URP 강제 재임포트 (`ImportAsset` + `ImportRecursive | ForceUpdate`)
+- **상세**: `docs/주요-버그.md` BUG-001 참조
+
+### 버그 아카이브 생성
+- `docs/주요-버그.md` — 주요 버그 아카이브 신규 생성 (BUG-001 수록)
+- `CLAUDE.md` — 버그 아카이브 링크 추가
+
+---
+
+## Sprint 7 현황 (2026-06-01 기준)
+
+| Task | 상태 | 비고 |
+|------|------|------|
+| POLISH-001 | ⬜ 미시작 | 다음 세션 1순위 |
+| POLISH-002 | ⬜ 미시작 | POLISH-001 후 |
+| PROF-001 | ⬜ 미시작 | 사용자 직접, POLISH-001 후 병렬 |
+| PLAY-002 | ⬜ 미시작 | 사용자 직접 |
+| GATE-002 | ⬜ 미시작 | PROF-001, PLAY-002 후 |
+| ART-001 | ⬜ 미시작 | Should |
+| UX-001 | ⬜ 미시작 | Should |
+| PLAY-003 | ⬜ 미시작 | Should |
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full" (디렉터 패널 자동 실행)
+- `production/stage.txt` = "Polish" (2026-05-31 게이트 통과)
+- Unity 버전: 6000.4.9f1 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지. built-in이므로 수동 설치 불가.
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect 탑재)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt-register.md에 기록된 주요 부채:
+  - VE-002/003 ClientRpc 이벤트 패턴
+  - _alivePlayers 휘발 이슈
+  - RoyalGaugeSystem RPC throttle (DEBT-001)
+  - GameOverUI 가드 (DEBT-002)
+---
+
+## Session End: 20260601_021533
+### Commits
+52205e2 [개발] chore: 스튜디오 관리 파일 BeTheKing 단일 repo로 통합
+d292a4b [개발] fix: DisguiseSystem 중복 제거 + 직업별 머티리얼 4종 Inspector 확정
+962bea5 [개발] feat: POLISH-002 보완 — CivilianNpc NetworkBehaviour + DisguiseSystem 씬 설정
+7b29041 [개발] feat: 인벤토리 화면 UI + 서버 권위 장착 컴포넌트 + POLISH-001 직업별 머티리얼
+### Uncommitted Changes
+Assets/Editor/DevSceneBuilder.cs
+Assets/Materials/NPC/Job_0_Knight_Mat.mat
+Assets/Scripts/GameplaySystems/AssassinNPCAI.cs
+Assets/Scripts/GameplaySystems/FootprintSystem.cs
+Assets/Scripts/GameplaySystems/JobInteractionSystem.cs
+Assets/Scripts/GameplaySystems/RoyalGaugeUI.cs
+Assets/Scripts/GameplaySystems/TheftSystem.cs
+Assets/Scripts/GameplaySystems/TraitTreeSystem.cs
+Assets/Scripts/Networking/InventoryEquipComponent.cs
+Packages/manifest.json
+Packages/packages-lock.json
+ProjectSettings/ProjectVersion.txt
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_134238
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_134238
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_135431
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_135431
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_135534
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_135534
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_135558
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_135558
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_135727
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_135727
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_135904
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_135904
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_140420
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_140420
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_141437
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_141437
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_142428
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_142428
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_145811
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_145811
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_153409
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Archived Session State: 20260603_153508
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_153508
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_162116
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_162116
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_170324
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_170324
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_172125
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_172125
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_181347
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_181347
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs
+Assets/Tests/Unit/Gameplay/throne_gauge_test.cs
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_182353
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_182353
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs
+Assets/Tests/Unit/Gameplay/throne_gauge_test.cs
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_182546
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_182546
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs
+Assets/Scripts/UI/GameOverUI.cs
+Assets/Tests/Unit/Gameplay/throne_gauge_test.cs
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_183126
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_183126
+### Commits
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs
+Assets/Scripts/UI/GameOverUI.cs
+Assets/Tests/Unit/Gameplay/throne_gauge_test.cs
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+production/session-state/active.md
+production/sprint-status.yaml
+---
+
+## Archived Session State: 20260603_183248
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_183248
+### Commits
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_184238
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_184238
+### Commits
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_192747
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_192747
+### Commits
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_194411
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_194411
+### Commits
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_201554
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_201554
+### Commits
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_203302
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_203302
+### Commits
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_203652
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_203652
+### Commits
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_210401
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_210401
+### Commits
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+5770238 [개발] chore: Unity 6000.4.9f1 + NGO 2.11.2 업그레이드 — RPC API 마이그레이션
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scenes/_DevScene.unity
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_211721
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_211721
+### Commits
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_221053
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_221053
+### Commits
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_224127
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_224127
+### Commits
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_224338
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_224338
+### Commits
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_225310
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_225310
+### Commits
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_230654
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_230654
+### Commits
+0f15377 [개발] feat: DevScene 테스트 환경 구성 — Ground + 랜드마크
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_232520
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_232520
+### Commits
+0f15377 [개발] feat: DevScene 테스트 환경 구성 — Ground + 랜드마크
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scripts/CoreServices/PlayerManager.cs
+Assets/Scripts/GameplaySystems/PlayerController.cs
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260603_234703
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Archived Session State: 20260603_235141
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260603_235141
+### Commits
+0f15377 [개발] feat: DevScene 테스트 환경 구성 — Ground + 랜드마크
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scripts/CoreServices/PlayerManager.cs
+Assets/Scripts/GameplaySystems/AssassinNPCAI.cs
+Assets/Scripts/GameplaySystems/PlayerController.cs
+Assets/Scripts/GameplaySystems/PrinceNPCAI.cs
+Assets/Scripts/GameplaySystems/ThroneZone.cs
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260604_000235
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260604_000235
+### Commits
+0f15377 [개발] feat: DevScene 테스트 환경 구성 — Ground + 랜드마크
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scripts/CoreServices/PlayerManager.cs
+Assets/Scripts/GameplaySystems/AssassinNPCAI.cs
+Assets/Scripts/GameplaySystems/PlayerController.cs
+Assets/Scripts/GameplaySystems/PrinceNPCAI.cs
+Assets/Scripts/GameplaySystems/ThroneZone.cs
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260604_000512
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-03 감사 후 업데이트)
+
+**작업 목록**: `production/WORK_LOG.md` — 우선순위순 전체 목록
+**다음 작업**: Phase A 씬 연결 (A-01 ~ A-10) — 코드 불필요, 에디터 작업
+
+## 현재 포커스 (2026-06-03 업데이트)
+
+**Sprint 7 진행 중 (2026-06-01 ~ 2026-06-14). Polish 페이즈.**  
+오늘 세션: NGO 2.11.2 + Unity 6000.4.9f1 RPC 마이그레이션 커밋 + GATE-002 재확인 완료 (CONCERNS→PASS, 236/236 PASS).
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260604_000512
+### Commits
+0f15377 [개발] feat: DevScene 테스트 환경 구성 — Ground + 랜드마크
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+Assets/Scripts/CoreServices/PlayerManager.cs
+Assets/Scripts/GameplaySystems/AssassinNPCAI.cs
+Assets/Scripts/GameplaySystems/PlayerController.cs
+Assets/Scripts/GameplaySystems/PrinceNPCAI.cs
+Assets/Scripts/GameplaySystems/ThroneZone.cs
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260604_001126
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-04 업데이트)
+
+**Sprint 7 완료 수순. Polish 페이즈.**  
+오늘 세션: PlayerController 물리 제거 + C-00~C-04 완료 (HP 사망 모델, HealthSystem, 사망 체인, ThroneZone). 151/151 PASS.
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| **C-00~C-04** | ✅ done | 2026-06-04 — HP 사망 모델 완성 |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: B-06 → PLAY-003
+
+**B-06**: PlayerObject.prefab에 HealthSystem 추가됨 + CharacterController 제거됨.
+빌드 재생성 후 InGame→WASD 이동 + 피격 사망 동작 확인 필요.
+
+## 다음 세션 이후: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260604_001126
+### Commits
+08099c6 [개발] docs: WORK_LOG + session-state C-00~C-04 완료 업데이트
+be07aa0 [개발] feat: HP 사망 모델 + 물리 제거 + ThroneZone 개방 구현
+0f15377 [개발] feat: DevScene 테스트 환경 구성 — Ground + 랜드마크
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260604_001613
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Polish
+Feature: Sprint 7 완료
+Task: PLAY-003 신원 은폐 2인 세션 (다음 필수 작업)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-04 업데이트)
+
+**Sprint 7 완료 수순. Polish 페이즈.**  
+오늘 세션: PlayerController 물리 제거 + C-00~C-04 완료 (HP 사망 모델, HealthSystem, 사망 체인, ThroneZone). 151/151 PASS.
+
+---
+
+## Sprint 7 현황 (2026-06-03 기준)
+
+| Task | 상태 | 완료일 |
+|------|------|--------|
+| POLISH-001 | ✅ done | 2026-05-31 |
+| POLISH-002 | ✅ done | 2026-05-31 |
+| PROF-001 | ✅ done | 2026-05-31 |
+| PLAY-002 | ✅ done | 2026-05-31 |
+| GATE-002 | ✅ done | 2026-06-03 |
+| **PLAY-003** | ⬜ backlog | **Should Have — CD exit-조건** |
+| **C-00~C-04** | ✅ done | 2026-06-04 — HP 사망 모델 완성 |
+| ART-001 | ✅ done (art-bible) | 이전 세션 |
+| UX-001 | ✅ done (hud.md) | 이전 세션 |
+
+---
+
+## 다음 세션 최우선: B-06 → PLAY-003
+
+**B-06**: PlayerObject.prefab에 HealthSystem 추가됨 + CharacterController 제거됨.
+빌드 재생성 후 InGame→WASD 이동 + 피격 사망 동작 확인 필요.
+
+## 다음 세션 이후: PLAY-003
+
+**PLAY-003**: 신원 은폐 2인 멀티플레이 실측 세션
+- 환경: Unity Editor(Host) + Windows 빌드(Client) — PLAY-002와 동일 환경 확보됨
+- 검증 목표:
+  - 신원 은폐 (클라이언트에 역할 미노출)
+  - DisguiseSystem — 관찰자가 플레이어/NPC 구별 어려움 (질적 검증)
+  - Fun hypothesis — "섞이는 게 재밌다" 주관적 체험 기록 (CD exit-조건)
+  - Host Migration 1회 선택적
+  - 왕좌 게이지 동기화 확인
+- 산출물: `production/playtests/playtest-003-*.md`
+
+**PLAY-003 완료 후**:
+1. `/team-qa sprint` → Sprint 7 공식 QA sign-off
+2. `/ux-design` → `design/ux/interaction-patterns.md`
+
+---
+
+## GATE-002 판정 요약 (2026-06-03)
+
+- **판정**: CONCERNS → PASS (블로커 즉시 해제)
+- **테스트**: 236/236 PASS (NGO 2.11.2, Unity 6000.4.9f1, EditMode, 12.9초)
+- **CONCERNS**: PLAY-003 미실행, Sprint 7 QA sign-off 없음, interaction-patterns.md 없음, 구 RPC 22건 잔존
+- **게이트 레코드**: `production/gate-checks/gate-production-to-polish-2026-06-03-recheck.md`
+
+---
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002 + UX-002)
+- UX-002: `design/ux/interaction-patterns.md` 생성 — 홀드(P-01)/스킬체크(P-02)/왕좌점령(P-03) 3패턴
+
+## Session Extract — /dev-story 2026-06-03 (DEBT-001 + DEBT-002)
+- DEBT-001: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs` — RPC throttle 0.1s + victory forced sync
+- DEBT-002: `Assets/Scripts/UI/GameOverUI.cs` — `_screenShown` 가드 + `_lobbySceneName` SerializeField
+- Tests: 244/244 PASS (기존 236 + 신규 8)
+- Next: `/story-done` or PLAY-003 플레이테스트
+
+## Session Extract — /dev-story 2026-06-03
+- Task: DEBT-001 — RoyalGaugeSystem RPC throttle
+- Files changed: `Assets/Scripts/GameplaySystems/RoyalGaugeSystem.cs`, `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs`
+- Test written: `Assets/Tests/Unit/Gameplay/throne_gauge_test.cs` (+7 TC-DEBT001 throttle tests, 20/20 PASS)
+- Blockers: None
+- Next: `/code-review` then DEBT-002 (GameOverUI 가드 + 씬 이름 상수화)
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish" (2026-05-31 통과, 유지)
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0 (built-in)
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe` (NetworkAutoConnect)
+- 한국어 TMP 폰트: TODO 주석 3건 (DayNightUI/GameOverUI/HUDManager) — 폰트 임포트 후 교체 예정
+- tech-debt 주요 항목:
+  - 구 RPC 22건 잔존 (WeaponSystem, MovementSystem, GeneralInteractionSystem, LanternSystem + ClientRpc ~18건)
+  - DEBT-001: RoyalGaugeSystem RPC throttle 미적용
+  - DEBT-002: GameOverUI guard + 씬 이름 하드코딩
+---
+
+## Session End: 20260604_001613
+### Commits
+d2f7565 [개발] fix: PlayerManager ItemData 타입명 수정 (LootManager.ItemData → ItemData)
+08099c6 [개발] docs: WORK_LOG + session-state C-00~C-04 완료 업데이트
+be07aa0 [개발] feat: HP 사망 모델 + 물리 제거 + ThroneZone 개방 구현
+0f15377 [개발] feat: DevScene 테스트 환경 구성 — Ground + 랜드마크
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260604_001745
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Phase C
+Feature: HP 사망 모델 완성
+Task: B-06 검증 → PLAY-003 플레이테스트
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-04 세션 종료)
+
+**다음 작업 우선순위 (내일)**
+
+1. **B-06** — 빌드 재생성 후 InGame 진입 + WASD 이동 + 피격 사망 동작 확인
+2. **PLAY-003** — 신원 은폐 2인 멀티플레이 실측 세션 (에디터+빌드)
+3. **C-06 (ADVISORY)** — HealthSystem `_currentHp`/`_isDead` NetworkVariable 전환 (Host Migration 대응)
+
+---
+
+## 오늘 완료 (2026-06-04)
+
+| 작업 | 내용 |
+|------|------|
+| PlayerController 재작성 | 물리/중력/CharacterController 제거 → transform.position 직접 이동, 월드축 고정 |
+| PlayerObject.prefab | CharacterController 제거 + HealthSystem 컴포넌트 추가 |
+| C-00 | HP 사망 모델 확정 (사용자 결정) |
+| C-01 | HealthSystem 신설 (서버 권위, TakeDamage/Heal) |
+| C-02 | AssassinNPCAI 공격 쿨다운 1.5s + HealthSystem 연결 |
+| C-03 | HandlePlayerDeath → deathPos 캡처 + LootManager.OnPlayerDied 연결 |
+| C-04 | ThroneZone.OpenFully() → IsFullyOpen NetworkVariable 구현 |
+| 테스트 | 151/151 PASS (health_system_test.cs 14개 신규) |
+| 콘솔 에러 | 0개 (게임 코드) |
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish"
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe`
+- 한국어 TMP 폰트: TODO 3건 (DayNightUI/GameOverUI/HUDManager)
+
+## 알려진 Tech Debt
+
+| ID | 내용 | 우선순위 |
+|----|------|---------|
+| C-06 | HealthSystem HP/isDead → NetworkVariable (Host Migration 대응) | ADVISORY |
+| C-05 | LobbyManager 정식 매치 시작 흐름 | Todo |
+| 구 RPC 22건 | WeaponSystem/MovementSystem 등 | Low |
+
+## 콘솔 상태 (무시 가능)
+
+- URP 패키지 meta 에러 2건 — immutable, 게임 무관
+- MCP-FOR-UNITY Claude CLI not found — WSL2 PATH 이슈, MCP 동작 정상
+---
+
+## Session End: 20260604_001745
+### Commits
+b8a5be5 [개발] docs: session-state 세션 종료 업데이트 (2026-06-04)
+d2f7565 [개발] fix: PlayerManager ItemData 타입명 수정 (LootManager.ItemData → ItemData)
+08099c6 [개발] docs: WORK_LOG + session-state C-00~C-04 완료 업데이트
+be07aa0 [개발] feat: HP 사망 모델 + 물리 제거 + ThroneZone 개방 구현
+0f15377 [개발] feat: DevScene 테스트 환경 구성 — Ground + 랜드마크
+d3549c0 [개발] fix: Phase B 인게임 진입 + Input System 에러 해소
+c93a179 [개발] fix: DisguiseSystem._jobMaterials 머티리얼 4종 재연결 (POLISH-002 회귀 수정)
+6f4be2f [개발] fix: Phase B QA 수정 — 달리기 desync + 방향 보안 + NRE 방지
+2af9d47 [개발] docs: WORK_LOG Phase B 완료 업데이트
+4ada27a [개발] feat: Phase B — PlayerController + 카메라 + 프리팹 완성
+b3cfde0 [개발] docs: WORK_LOG Phase A 완료 상태 업데이트
+5baaf1d [개발] fix: Phase A 씬 연결 + 시스템 추가 — InGame 진입 기반 완성
+f6c2dbd [개발] docs: WORK_LOG.md 수립 — Phase A/B/C 전체 작업 목록 + 히스토리
+499d43b [개발] docs: QA 운영 프로토콜 수립 — 플레이어빌리티 게이트 Phase A/B/C
+6bf30e3 [개발] fix: 빌드 플레이어빌리티 BLOCKING 2건 수정
+0706af4 [개발] feat: Sprint 7 Nice-to-Have 완료 — DEBT-001/002 + UX-002
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260606_175122
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Phase C
+Feature: HP 사망 모델 완성
+Task: B-06 검증 → PLAY-003 플레이테스트
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-04 세션 종료)
+
+**다음 작업 우선순위 (내일)**
+
+1. **B-06** — 빌드 재생성 후 InGame 진입 + WASD 이동 + 피격 사망 동작 확인
+2. **PLAY-003** — 신원 은폐 2인 멀티플레이 실측 세션 (에디터+빌드)
+3. **C-06 (ADVISORY)** — HealthSystem `_currentHp`/`_isDead` NetworkVariable 전환 (Host Migration 대응)
+
+---
+
+## 오늘 완료 (2026-06-04)
+
+| 작업 | 내용 |
+|------|------|
+| PlayerController 재작성 | 물리/중력/CharacterController 제거 → transform.position 직접 이동, 월드축 고정 |
+| PlayerObject.prefab | CharacterController 제거 + HealthSystem 컴포넌트 추가 |
+| C-00 | HP 사망 모델 확정 (사용자 결정) |
+| C-01 | HealthSystem 신설 (서버 권위, TakeDamage/Heal) |
+| C-02 | AssassinNPCAI 공격 쿨다운 1.5s + HealthSystem 연결 |
+| C-03 | HandlePlayerDeath → deathPos 캡처 + LootManager.OnPlayerDied 연결 |
+| C-04 | ThroneZone.OpenFully() → IsFullyOpen NetworkVariable 구현 |
+| 테스트 | 151/151 PASS (health_system_test.cs 14개 신규) |
+| 콘솔 에러 | 0개 (게임 코드) |
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish"
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe`
+- 한국어 TMP 폰트: TODO 3건 (DayNightUI/GameOverUI/HUDManager)
+
+## 알려진 Tech Debt
+
+| ID | 내용 | 우선순위 |
+|----|------|---------|
+| C-06 | HealthSystem HP/isDead → NetworkVariable (Host Migration 대응) | ADVISORY |
+| C-05 | LobbyManager 정식 매치 시작 흐름 | Todo |
+| 구 RPC 22건 | WeaponSystem/MovementSystem 등 | Low |
+
+## 콘솔 상태 (무시 가능)
+
+- URP 패키지 meta 에러 2건 — immutable, 게임 무관
+- MCP-FOR-UNITY Claude CLI not found — WSL2 PATH 이슈, MCP 동작 정상
+---
+
+## Session End: 20260606_175122
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260606_175253
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Phase C
+Feature: HP 사망 모델 완성
+Task: B-06 검증 → PLAY-003 플레이테스트
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-04 세션 종료)
+
+**다음 작업 우선순위 (내일)**
+
+1. **B-06** — 빌드 재생성 후 InGame 진입 + WASD 이동 + 피격 사망 동작 확인
+2. **PLAY-003** — 신원 은폐 2인 멀티플레이 실측 세션 (에디터+빌드)
+3. **C-06 (ADVISORY)** — HealthSystem `_currentHp`/`_isDead` NetworkVariable 전환 (Host Migration 대응)
+
+---
+
+## 오늘 완료 (2026-06-04)
+
+| 작업 | 내용 |
+|------|------|
+| PlayerController 재작성 | 물리/중력/CharacterController 제거 → transform.position 직접 이동, 월드축 고정 |
+| PlayerObject.prefab | CharacterController 제거 + HealthSystem 컴포넌트 추가 |
+| C-00 | HP 사망 모델 확정 (사용자 결정) |
+| C-01 | HealthSystem 신설 (서버 권위, TakeDamage/Heal) |
+| C-02 | AssassinNPCAI 공격 쿨다운 1.5s + HealthSystem 연결 |
+| C-03 | HandlePlayerDeath → deathPos 캡처 + LootManager.OnPlayerDied 연결 |
+| C-04 | ThroneZone.OpenFully() → IsFullyOpen NetworkVariable 구현 |
+| 테스트 | 151/151 PASS (health_system_test.cs 14개 신규) |
+| 콘솔 에러 | 0개 (게임 코드) |
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish"
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe`
+- 한국어 TMP 폰트: TODO 3건 (DayNightUI/GameOverUI/HUDManager)
+
+## 알려진 Tech Debt
+
+| ID | 내용 | 우선순위 |
+|----|------|---------|
+| C-06 | HealthSystem HP/isDead → NetworkVariable (Host Migration 대응) | ADVISORY |
+| C-05 | LobbyManager 정식 매치 시작 흐름 | Todo |
+| 구 RPC 22건 | WeaponSystem/MovementSystem 등 | Low |
+
+## 콘솔 상태 (무시 가능)
+
+- URP 패키지 meta 에러 2건 — immutable, 게임 무관
+- MCP-FOR-UNITY Claude CLI not found — WSL2 PATH 이슈, MCP 동작 정상
+---
+
+## Session End: 20260606_175253
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260606_180341
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Phase C
+Feature: C-06 NetworkVariable 전환 완료
+Task: B-06 런타임 검증 (사용자) → PLAY-003 플레이테스트 (사용자)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-04 세션 종료)
+
+**다음 작업 우선순위 (내일)**
+
+1. **B-06** — 빌드 재생성 후 InGame 진입 + WASD 이동 + 피격 사망 동작 확인
+2. **PLAY-003** — 신원 은폐 2인 멀티플레이 실측 세션 (에디터+빌드)
+3. **C-06 (ADVISORY)** — HealthSystem `_currentHp`/`_isDead` NetworkVariable 전환 (Host Migration 대응)
+
+---
+
+## 오늘 완료 (2026-06-04)
+
+| 작업 | 내용 |
+|------|------|
+| PlayerController 재작성 | 물리/중력/CharacterController 제거 → transform.position 직접 이동, 월드축 고정 |
+| PlayerObject.prefab | CharacterController 제거 + HealthSystem 컴포넌트 추가 |
+| C-00 | HP 사망 모델 확정 (사용자 결정) |
+| C-01 | HealthSystem 신설 (서버 권위, TakeDamage/Heal) |
+| C-02 | AssassinNPCAI 공격 쿨다운 1.5s + HealthSystem 연결 |
+| C-03 | HandlePlayerDeath → deathPos 캡처 + LootManager.OnPlayerDied 연결 |
+| C-04 | ThroneZone.OpenFully() → IsFullyOpen NetworkVariable 구현 |
+| 테스트 | 151/151 PASS (health_system_test.cs 14개 신규) |
+| 콘솔 에러 | 0개 (게임 코드) |
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish"
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe`
+- 한국어 TMP 폰트: TODO 3건 (DayNightUI/GameOverUI/HUDManager)
+
+## 알려진 Tech Debt
+
+| ID | 내용 | 우선순위 |
+|----|------|---------|
+| C-06 | HealthSystem HP/isDead → NetworkVariable (Host Migration 대응) | ✅ Done (2026-06-06) |
+| C-05 | LobbyManager 정식 매치 시작 흐름 | Todo |
+| 구 RPC 22건 | WeaponSystem/MovementSystem 등 | Low |
+
+## 콘솔 상태 (무시 가능)
+
+- URP 패키지 meta 에러 2건 — immutable, 게임 무관
+- MCP-FOR-UNITY Claude CLI not found — WSL2 PATH 이슈, MCP 동작 정상
+---
+
+## Session End: 20260606_180341
+### Commits
+e430047 [개발] feat: C-06 HealthSystem _currentHp/_isDead → NetworkVariable 전환
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260606_191947
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Phase C
+Feature: C-06 NetworkVariable 전환 완료
+Task: B-06 런타임 검증 (사용자) → PLAY-003 플레이테스트 (사용자)
+<!-- /STATUS -->
+
+## 현재 포커스 (2026-06-06 세션)
+
+**완료**
+- C-06: HealthSystem NetworkVariable 전환 ✅
+- CS-004: WorldDropItem.Item 이미 NetworkVariable ✅ (기구현)
+- Sprint-002/003 스토리 전원 Complete ✅
+
+**사용자 액션 대기 (Unity 런타임)**
+1. **B-06** — `_DevScene` → Host Start → Start Game → WASD 이동 + 피격 사망 확인
+2. **PLAY-003** — 가이드: `production/qa/playtest-guide-PLAY-003.md`
+
+**다음 단계 (런타임 확인 완료 후)**
+- Sprint-002 Producer 서명
+- Sprint-002 Retrospective + Sprint-003 공식 오픈
+
+---
+
+## 오늘 완료 (2026-06-04)
+
+| 작업 | 내용 |
+|------|------|
+| PlayerController 재작성 | 물리/중력/CharacterController 제거 → transform.position 직접 이동, 월드축 고정 |
+| PlayerObject.prefab | CharacterController 제거 + HealthSystem 컴포넌트 추가 |
+| C-00 | HP 사망 모델 확정 (사용자 결정) |
+| C-01 | HealthSystem 신설 (서버 권위, TakeDamage/Heal) |
+| C-02 | AssassinNPCAI 공격 쿨다운 1.5s + HealthSystem 연결 |
+| C-03 | HandlePlayerDeath → deathPos 캡처 + LootManager.OnPlayerDied 연결 |
+| C-04 | ThroneZone.OpenFully() → IsFullyOpen NetworkVariable 구현 |
+| 테스트 | 151/151 PASS (health_system_test.cs 14개 신규) |
+| 콘솔 에러 | 0개 (게임 코드) |
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish"
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe`
+- 한국어 TMP 폰트: TODO 3건 (DayNightUI/GameOverUI/HUDManager)
+
+## 알려진 Tech Debt
+
+| ID | 내용 | 우선순위 |
+|----|------|---------|
+| C-06 | HealthSystem HP/isDead → NetworkVariable (Host Migration 대응) | ✅ Done (2026-06-06) |
+| C-05 | LobbyManager 정식 매치 시작 흐름 | Todo |
+| 구 RPC 22건 | WeaponSystem/MovementSystem 등 | Low |
+
+## 콘솔 상태 (무시 가능)
+
+- URP 패키지 meta 에러 2건 — immutable, 게임 무관
+- MCP-FOR-UNITY Claude CLI not found — WSL2 PATH 이슈, MCP 동작 정상
+---
+
+## Session End: 20260606_191947
+### Commits
+8f5b314 [개발] docs: PLAY-003 플레이테스트 가이드 작성 + 세션 상태 업데이트
+e430047 [개발] feat: C-06 HealthSystem _currentHp/_isDead → NetworkVariable 전환
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+
+## Archived Session State: 20260606_200010
+# Session State — BeTheKing
+
+<!-- STATUS -->
+Epic: Sprint-002/003 마무리
+Feature: B-06 + PLAY-003 런타임 대기
+Task: Unity 빌드 실행 후 → Sprint Retrospective → Sprint-003 오픈
+<!-- /STATUS -->
+
+## 다음 세션 진입 즉시 할 일
+
+**순서:**
+1. **B-06 (Unity 직접)** — `_DevScene` → Host Start → Start Game → WASD 이동 + AssassinNPC 피격 사망 확인
+2. **PLAY-003 (Unity 직접)** — `production/qa/playtest-guide-PLAY-003.md` 체크리스트 실행 (에디터+빌드 2인 세션)
+3. **Sprint-002 마무리** — Producer 서명 + Retrospective (`/retrospective`)
+4. **Sprint-003 공식 오픈** — `/sprint-plan` (이미 스토리 전원 Complete, DoD 체크만)
+
+---
+
+## 이번 세션 완료 (2026-06-06)
+
+| 작업 | 내용 |
+|------|------|
+| C-06 | HealthSystem `_currentHp`/`_isDead` → NetworkVariable (Host Migration 대응) |
+| CS-004 확인 | WorldDropItem.Item 이미 NetworkVariable 구현됨 (기존 코드) |
+| PLAY-003 가이드 | `production/qa/playtest-guide-PLAY-003.md` 작성 |
+| B-06 코드 리뷰 | PlayerController/HealthSystem/AssassinNPCAI PASS |
+
+---
+
+## 스프린트 현황
+
+| 스프린트 | 스토리 | 상태 |
+|----------|--------|------|
+| Sprint-002 (~ 2026-06-08) | Must Have 6/6 + Should/Nice 전원 | Complete, QA APPROVED, Producer 서명 대기 |
+| Sprint-003 (2026-06-09 ~) | Must 6/6 + Should 4/4 + Nice 2/2 | **전원 Complete** (선행 완료) |
+
+Sprint-003 DoD 체크 미실행 항목: QA 플랜 서명, Smoke check
+
+---
+
+## 중요 컨텍스트
+
+- `production/review-mode.txt` = "full"
+- `production/stage.txt` = "Polish"
+- Unity: 6000.4.9f1 / NGO 2.11.2 / URP 17.4.0
+- **URP 주의**: `add_package com.unity.render-pipelines.universal` 절대 금지
+- Windows 빌드 경로: `BeTheKing/Builds/Windows/BeTheKing.exe`
+- 한국어 TMP 폰트: TODO 3건 (DayNightUI/GameOverUI/HUDManager)
+
+---
+
+## 알려진 Tech Debt
+
+| ID | 내용 | 우선순위 |
+|----|------|---------|
+| C-05 | LobbyManager 정식 매치 시작 흐름 (현재 DevNetworkHUD 버튼 의존) | Todo |
+| 구 RPC 22건 | WeaponSystem/MovementSystem 등 구 API 잔존 | Low |
+| GS-003 렌더링 재검증 | FogOfWarRenderFeature stub — UI-004 완료 후 TC-GS003-2/5/9 재실행 | Advisory |
+
+---
+
+## 콘솔 상태 (무시 가능)
+
+- URP 패키지 meta 에러 2건 — immutable, 게임 무관
+- MCP-FOR-UNITY Claude CLI not found — WSL2 PATH 이슈, MCP 동작 정상
+---
+
+## Session End: 20260606_200010
+### Commits
+0d0e691 [개발] docs: session-state 세션 종료 업데이트 (2026-06-06)
+8f5b314 [개발] docs: PLAY-003 플레이테스트 가이드 작성 + 세션 상태 업데이트
+e430047 [개발] feat: C-06 HealthSystem _currentHp/_isDead → NetworkVariable 전환
+### Uncommitted Changes
+.mcp.json
+Assets/Editor/BeTheKing.Editor.asmdef
+production/session-logs/agent-audit.log
+production/session-logs/session-log.md
+---
+

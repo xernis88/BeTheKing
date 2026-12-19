@@ -56,3 +56,8 @@ Thumbs.db
 # Steamworks 로컬 설정
 steam_appid.txt
 .mcp.json
+
+# 유니티 충돌 복구 장면·빈 로컬 DB (12/20 정리)
+Assets/_Recovery/
+Assets/_Recovery.meta
+betheking.db

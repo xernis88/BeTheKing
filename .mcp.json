@@ -2,17 +2,26 @@
   "mcpServers": {
     "github": {
       "type": "stdio",
-      "command": "node",
+      "command": "powershell.exe",
       "args": [
-        "/home/xernis/.local/lib/mcp-servers/node_modules/@modelcontextprotocol/server-github/dist/index.js"
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:\\Users\\Xernis\\.claude\\scripts\\github-mcp.ps1"
       ],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
-      }
+      "env": {}
     },
-    "mcp-for-unity": {
-      "type": "http",
-      "url": "http://172.23.96.1:8181/mcp"
+    "sqlite-betheking": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--with",
+        "mcp<2",
+        "mcp-server-sqlite",
+        "--db-path",
+        "/mnt/a/AI/Claude/Game/BeTheKing/betheking.db"
+      ]
     }
   }
 }

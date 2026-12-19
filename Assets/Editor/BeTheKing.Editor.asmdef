@@ -4,6 +4,7 @@
     "references": [
         "Unity.Netcode.Runtime",
         "Unity.AI.Navigation",
+        "Unity.AI.Navigation.Editor",
         "BeTheKing.Foundation",
         "BeTheKing.CoreServices",
         "BeTheKing.GameplaySystems"

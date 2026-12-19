@@ -3,9 +3,9 @@
 # portproxy 생성은 하지 않음 - MCP 서버가 0.0.0.0:8181에 바인딩되어 직접 접속.
 #
 # 등록 방법 (한 번만):
-#   echo 'bash /mnt/d/AI/Claude/Game/tools/update-mcp-unity-url.sh' >> ~/.bashrc
+#   echo 'bash /mnt/a/AI/Claude/Game/tools/update-mcp-unity-url.sh' >> ~/.bashrc
 
-MCP_JSON="/mnt/d/AI/Claude/Game/.mcp.json"
+MCP_JSON="/mnt/a/AI/Claude/Game/.mcp.json"
 MCP_PORT=8181
 
 GATEWAY=$(ip route show 2>/dev/null | grep default | awk '{print $3}' | head -1)
